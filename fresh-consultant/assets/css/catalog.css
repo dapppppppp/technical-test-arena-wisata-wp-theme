@@ -51,10 +51,15 @@
 	align-items: stretch;
 	gap: 16px;
 	color: var(--fc-white);
-	font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+	font-size: clamp(1.5rem, 3.3vw, 2.55rem);
 	font-weight: 700;
 	line-height: 1.24;
 	max-width: 720px;
+}
+
+.fc-hero__title > span:last-child {
+	min-width: 0;
+	overflow-wrap: break-word;
 }
 
 .fc-hero__accent {

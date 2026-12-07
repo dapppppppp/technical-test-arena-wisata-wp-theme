@@ -10,6 +10,8 @@
 html {
 	scroll-behavior: smooth;
 	font-size: 16px;
+	max-width: 100%;
+	overflow-x: clip;
 }
 
 body {
@@ -20,7 +22,8 @@ body {
 	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	overflow-x: hidden;
+	max-width: 100%;
+	overflow-x: clip;
 }
 
 img {
