@@ -1,0 +1,460 @@
+/**
+ * Single Training Detail Page Styles (Design 1.2)
+ */
+
+/* ==========================================================================
+   Detail Hero
+   ========================================================================== */
+.fc-detail-hero {
+	background-color: var(--fc-white);
+	padding: 46px 0 54px;
+}
+
+.fc-detail-hero__grid {
+	display: grid;
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: 48px;
+	align-items: center;
+}
+
+.fc-detail-hero__title {
+	font-size: clamp(1.6rem, 2.75vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.28;
+	color: var(--fc-text-main);
+	margin-bottom: 20px;
+}
+
+.fc-detail-cert-badge {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background-color: var(--fc-primary-soft);
+	color: var(--fc-primary);
+	border-radius: 10px;
+	padding: 12px 16px;
+	font-size: 0.86rem;
+	font-weight: 600;
+	line-height: 1.4;
+	margin-bottom: 24px;
+}
+
+.fc-detail-cert-badge__icon {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+.fc-detail-hero__actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.fc-detail-hero__media {
+	position: relative;
+}
+
+.fc-detail-hero__frame {
+	position: relative;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: var(--fc-shadow-md);
+	background: var(--fc-primary-soft);
+}
+
+.fc-detail-hero__frame img {
+	width: 100%;
+	aspect-ratio: 4 / 2.9;
+	object-fit: cover;
+	transition: transform 0.5s var(--fc-ease);
+}
+
+.fc-detail-hero__frame:hover img {
+	transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Info Strip (Date, Method, Location)
+   ========================================================================== */
+.fc-info-strip {
+	background-color: #F4F7FA;
+	border-top: 1px solid var(--fc-border-soft);
+	border-bottom: 1px solid var(--fc-border-soft);
+	padding: 24px 0;
+}
+
+.fc-info-strip__items {
+	display: flex;
+	align-items: center;
+	gap: 64px;
+	flex-wrap: wrap;
+}
+
+.fc-info-strip__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 6px;
+	min-width: 120px;
+}
+
+.fc-info-strip__icon {
+	color: var(--fc-text-body);
+	display: inline-flex;
+}
+
+.fc-info-strip__text {
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: var(--fc-text-body);
+}
+
+/* ==========================================================================
+   Sticky Sub-Navigation Tabs
+   ========================================================================== */
+.fc-detail-tabs {
+	position: sticky;
+	top: var(--fc-header-height);
+	z-index: 50;
+	background-color: var(--fc-white);
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.admin-bar .fc-detail-tabs {
+	top: calc(var(--fc-header-height) + 32px);
+}
+
+.fc-detail-tabs__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.fc-detail-tabs__list::-webkit-scrollbar {
+	display: none;
+}
+
+.fc-tab-link {
+	display: inline-block;
+	padding: 16px 2px;
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--fc-text-muted);
+	white-space: nowrap;
+	position: relative;
+}
+
+.fc-tab-link:hover {
+	color: var(--fc-primary);
+}
+
+.fc-tab-link.is-active {
+	color: var(--fc-primary);
+}
+
+.fc-tab-link.is-active::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2.5px;
+	border-radius: 2px 2px 0 0;
+	background-color: var(--fc-primary);
+}
+
+/* ==========================================================================
+   Main Two-Column Layout
+   ========================================================================== */
+.fc-detail-main {
+	background-color: var(--fc-white);
+	padding: 46px 0 72px;
+}
+
+.fc-detail-main__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 365px;
+	gap: 48px;
+	align-items: start;
+}
+
+.fc-detail-block {
+	scroll-margin-top: 155px;
+	margin-bottom: 42px;
+}
+
+.fc-detail-block:last-child {
+	margin-bottom: 0;
+}
+
+.fc-detail-block__title {
+	font-size: 1.45rem;
+	font-weight: 700;
+	color: var(--fc-text-main);
+	margin-bottom: 18px;
+}
+
+.fc-detail-prose {
+	font-size: 0.93rem;
+	line-height: 1.82;
+	color: var(--fc-text-body);
+}
+
+/* ==========================================================================
+   Accordion Curriculum Cards
+   ========================================================================== */
+.fc-accordion-list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.fc-accordion {
+	border-radius: 14px;
+	border: 1px solid var(--fc-border-soft);
+	background-color: var(--fc-bg-page);
+	overflow: hidden;
+	transition: border-color var(--fc-transition), box-shadow var(--fc-transition);
+}
+
+.fc-accordion:hover {
+	border-color: var(--fc-border);
+}
+
+.fc-accordion__trigger {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	background-color: #EFF3F8;
+	border: none;
+	padding: 15px 20px;
+	text-align: left;
+	font-size: 0.92rem;
+	font-weight: 700;
+	color: var(--fc-text-main);
+	transition: background-color var(--fc-transition);
+}
+
+.fc-accordion__trigger:hover {
+	background-color: #E7EEF7;
+}
+
+.fc-accordion__chevron {
+	width: 18px;
+	height: 18px;
+	color: var(--fc-text-body);
+	flex-shrink: 0;
+	transition: transform 0.28s var(--fc-ease);
+}
+
+.fc-accordion:not(.is-open) .fc-accordion__chevron {
+	transform: rotate(180deg);
+}
+
+.fc-accordion__panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.3s var(--fc-ease);
+}
+
+.fc-accordion.is-open .fc-accordion__panel {
+	grid-template-rows: 1fr;
+}
+
+.fc-accordion__panel-inner {
+	overflow: hidden;
+}
+
+/* Checklist Cards (Curriculum, Requirements, Facilities, Methods) */
+.fc-list-card {
+	background-color: var(--fc-bg-page);
+	border: 1px solid var(--fc-border-soft);
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+.fc-check-list {
+	list-style: none;
+	margin: 0;
+	padding: 6px 20px;
+}
+
+.fc-check-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+	padding: 12px 0;
+	font-size: 0.88rem;
+	line-height: 1.5;
+	color: var(--fc-text-body);
+	border-bottom: 1px solid rgba(226, 232, 240, 0.72);
+}
+
+.fc-check-list li:last-child {
+	border-bottom: none;
+}
+
+.fc-check-list__icon {
+	width: 17px;
+	height: 17px;
+	color: var(--fc-text-muted);
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+/* ==========================================================================
+   Schedule Table
+   ========================================================================== */
+.fc-table-wrap {
+	border-radius: 12px;
+	overflow-x: auto;
+	border: 1px solid var(--fc-border);
+	background: var(--fc-white);
+}
+
+.fc-schedule-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 440px;
+	font-size: 0.88rem;
+}
+
+.fc-schedule-table thead tr {
+	background-color: var(--fc-navy-800);
+	color: var(--fc-white);
+}
+
+.fc-schedule-table th {
+	text-align: left;
+	padding: 14px 20px;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+.fc-schedule-table td {
+	padding: 16px 20px;
+	color: var(--fc-text-body);
+	border-bottom: 1px solid var(--fc-border-soft);
+}
+
+.fc-schedule-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.fc-schedule-table tbody tr:hover {
+	background-color: var(--fc-bg-page);
+}
+
+.fc-schedule-table__date {
+	font-weight: 700;
+	color: var(--fc-text-main);
+}
+
+/* ==========================================================================
+   Sticky Quick Registration Form Card (Right Column)
+   ========================================================================== */
+.fc-detail-sidebar {
+	position: sticky;
+	top: calc(var(--fc-header-height) + 74px);
+}
+
+.fc-quick-card {
+	background-color: var(--fc-white);
+	border: 1px solid var(--fc-border-soft);
+	border-radius: 18px;
+	padding: 26px;
+	box-shadow: 0 8px 30px rgba(15, 23, 42, 0.065);
+}
+
+.fc-quick-form {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.fc-quick-form .fc-input {
+	height: 43px;
+	padding: 9px 15px;
+	font-size: 0.86rem;
+}
+
+.fc-quick-form .fc-btn {
+	margin-top: 6px;
+	height: 45px;
+}
+
+.fc-quick-card__alt {
+	margin: 16px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--fc-border-soft);
+	font-size: 0.8rem;
+	color: var(--fc-text-muted);
+	text-align: center;
+}
+
+.fc-quick-card__alt a {
+	color: var(--fc-primary);
+	font-weight: 600;
+	display: inline-block;
+	margin-top: 2px;
+}
+
+.fc-quick-card__alt a:hover {
+	text-decoration: underline;
+}
+
+/* ==========================================================================
+   Related Trainings Section
+   ========================================================================== */
+.fc-related-section {
+	background-color: var(--fc-bg-page);
+	padding: 62px 0 76px;
+	border-top: 1px solid var(--fc-border-soft);
+}
+
+/* ==========================================================================
+   Responsive Detail
+   ========================================================================== */
+@media (max-width: 1024px) {
+	.fc-detail-hero__grid {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+	.fc-detail-main__grid {
+		grid-template-columns: 1fr;
+		gap: 36px;
+	}
+	.fc-detail-sidebar {
+		position: static;
+	}
+}
+
+@media (max-width: 640px) {
+	.fc-detail-hero {
+		padding: 28px 0 36px;
+	}
+	.fc-info-strip__items {
+		gap: 24px;
+		justify-content: space-between;
+	}
+	.fc-info-strip__item {
+		min-width: 90px;
+		flex: 1;
+	}
+	.fc-detail-main {
+		padding: 32px 0 52px;
+	}
+	.fc-quick-card {
+		padding: 20px;
+	}
+}
