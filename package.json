@@ -1,0 +1,10 @@
+{
+  "name": "fresh-consultant-wp-theme",
+  "version": "1.0.0",
+  "description": "Custom WordPress theme for PT Fresh Galang Mandiri (Fresh Consultant) - Technical Test",
+  "private": true,
+  "scripts": {
+    "dev": "npx @wp-playground/cli server --mount=./fresh-consultant:/wordpress/wp-content/themes/fresh-consultant --blueprint=./blueprint.json --port=9400",
+    "start": "npx @wp-playground/cli server --mount=./fresh-consultant:/wordpress/wp-content/themes/fresh-consultant --blueprint=./blueprint.json --port=9400"
+  }
+}

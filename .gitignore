@@ -1,0 +1,19 @@
+# Reference mockup screenshots (not part of the WordPress theme source)
+Design1.1.png
+Design1.2.png
+Design1.3.png
+
+# Node & local tools
+node_modules/
+npm-debug.log*
+.wp-playground/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log

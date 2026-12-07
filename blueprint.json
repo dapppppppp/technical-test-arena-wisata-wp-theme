@@ -1,0 +1,20 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "login": true,
+  "siteOptions": {
+    "blogname": "Fresh Consultant",
+    "blogdescription": "PT Fresh Galang Mandiri - Program Pelatihan & Sertifikasi Profesional",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; switch_theme('fresh-consultant'); if (function_exists('fc_run_demo_seeder')) { fc_run_demo_seeder(); } flush_rewrite_rules(true); ?>"
+    }
+  ]
+}
