@@ -1,0 +1,61 @@
+/**
+ * Design Tokens — Fresh Consultant Theme
+ * Sampled accurately from Design1.1, Design1.2, and Design1.3 mockups.
+ */
+:root {
+	/* Brand Palette */
+	--fc-primary: #1D4EA3;
+	--fc-primary-hover: #153E85;
+	--fc-primary-dark: #0D2F6E;
+	--fc-primary-soft: #E8EEF8;
+	--fc-primary-tint: #F1F6FE;
+
+	/* Dark Navy Surfaces */
+	--fc-navy-950: #000D27;
+	--fc-navy-900: #06183A;
+	--fc-navy-800: #141B34;
+
+	/* Semantic Accent */
+	--fc-success: #22C55E;
+	--fc-success-bg: #ECFDF5;
+	--fc-success-text: #15803D;
+	--fc-danger: #EF4444;
+	--fc-danger-bg: #FEF2F2;
+	--fc-danger-text: #B91C1C;
+	--fc-warning: #F59E0B;
+
+	/* Neutrals */
+	--fc-white: #FFFFFF;
+	--fc-bg-page: #F8FAFC;
+	--fc-bg-subtle: #F3F6FA;
+	--fc-border: #E2E8F0;
+	--fc-border-soft: #EDF2F7;
+	--fc-text-main: #111827;
+	--fc-text-body: #374151;
+	--fc-text-muted: #6B7280;
+	--fc-text-light: #9CA3AF;
+
+	/* Typography */
+	--fc-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+	/* Layout & Spacing */
+	--fc-container: 1220px;
+	--fc-header-height: 82px;
+
+	/* Radii */
+	--fc-radius-sm: 8px;
+	--fc-radius-md: 12px;
+	--fc-radius-lg: 16px;
+	--fc-radius-xl: 20px;
+	--fc-radius-pill: 9999px;
+
+	/* Elevation Shadows */
+	--fc-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+	--fc-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+	--fc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+	--fc-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+	/* Transitions */
+	--fc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--fc-transition: 0.25s var(--fc-ease);
+}
