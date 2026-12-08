@@ -1,10 +1,14 @@
 /**
  * Fresh Consultant — 3-Step Registration Wizard Controller
- * Handles step transitions, per-step validation, live summary rendering,
- * AJAX submission to WordPress, and success/error feedback states.
+ * - Smooth 3-step transitions & clickable completed progress stepper
+ * - Real-time validation with gentle shake animation on invalid fields
+ * - Automatic draft persistence in localStorage (cleared on submit)
+ * - Live confirmation summary, AJAX submission, and Copy Reference Code button
  */
 (function () {
 	'use strict';
+
+	var DRAFT_KEY = 'fc_registration_draft_v1';
 
 	document.addEventListener('DOMContentLoaded', function () {
 		var form = document.getElementById('fc-multistep-form');
@@ -14,9 +18,11 @@
 		var successPanel = document.getElementById('fc-reg-success');
 		var successMsg = document.getElementById('fc-reg-success-msg');
 		var successCode = document.getElementById('fc-reg-success-code');
+		var copyBtn = document.getElementById('fc-copy-ref-btn');
 		var newBtn = document.getElementById('fc-reg-new-btn');
 		var alertBox = document.getElementById('fc-reg-form-alert');
 		var submitBtn = document.getElementById('fc-multistep-submit');
+		var draftBadge = document.getElementById('fc-draft-badge');
 
 		var steps = Array.prototype.slice.call(form.querySelectorAll('.fc-step'));
 		var bars = Array.prototype.slice.call(document.querySelectorAll('[data-step-bar]'));
@@ -27,19 +33,92 @@
 
 		var currentStep = 1;
 		var totalSteps = steps.length;
+		var draftFieldNames = [
+			'judul_pelatihan',
+			'jumlah_peserta',
+			'nama_perusahaan',
+			'nama_lengkap',
+			'jabatan',
+			'email',
+			'no_hp',
+			'metode_pelatihan',
+			'rencana_tanggal',
+			'kota_lokasi',
+			'pesan',
+		];
 
-		// Real-time blur/input validation across all fields
+		function saveDraft() {
+			try {
+				var payload = {};
+				var hasData = false;
+				draftFieldNames.forEach(function (name) {
+					var el = form.querySelector('[name="' + name + '"]');
+					if (el && el.value.trim()) {
+						payload[name] = el.value;
+						if (name !== 'metode_pelatihan') hasData = true;
+					}
+				});
+				if (hasData) {
+					localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+					if (draftBadge) draftBadge.hidden = false;
+				}
+			} catch (err) {
+				// Ignore storage quota / privacy mode errors
+			}
+		}
+
+		function restoreDraft() {
+			try {
+				var raw = localStorage.getItem(DRAFT_KEY);
+				if (!raw) return;
+				var payload = JSON.parse(raw);
+				if (!payload || typeof payload !== 'object') return;
+
+				var restoredAny = false;
+				draftFieldNames.forEach(function (name) {
+					var el = form.querySelector('[name="' + name + '"]');
+					// Preserve URL-prefilled judul_pelatihan if already populated
+					if (el && payload[name] && !(name === 'judul_pelatihan' && el.value.trim())) {
+						el.value = payload[name];
+						restoredAny = true;
+					}
+				});
+
+				if (restoredAny && draftBadge) {
+					draftBadge.hidden = false;
+				}
+			} catch (err) {
+				// Ignore malformed JSON
+			}
+		}
+
+		function clearDraft() {
+			try {
+				localStorage.removeItem(DRAFT_KEY);
+			} catch (err) {
+				// Ignore
+			}
+			if (draftBadge) draftBadge.hidden = true;
+		}
+
+		// Restore saved draft before binding events
+		restoreDraft();
+
+		// Real-time validation & auto-save draft
 		form.querySelectorAll('.fc-field').forEach(function (fieldWrap) {
 			var input = fieldWrap.querySelector('input, select, textarea');
 			if (!input) return;
 			input.addEventListener('blur', function () {
 				window.FC.validateField(fieldWrap);
+				saveDraft();
 			});
 			input.addEventListener('input', function () {
 				if (fieldWrap.classList.contains('is-invalid')) {
 					window.FC.validateField(fieldWrap);
 				}
+				saveDraft();
 			});
+			input.addEventListener('change', saveDraft);
 		});
 
 		function clearAlert() {
@@ -70,6 +149,9 @@
 
 			if (!valid) {
 				showAlert('error', 'Mohon lengkapi kolom wajib pada langkah ini terlebih dahulu.');
+				if (window.FC && window.FC.shakeInvalidFields) {
+					window.FC.shakeInvalidFields(stepEl);
+				}
 				var firstInvalid = stepEl.querySelector('.fc-field.is-invalid input, .fc-field.is-invalid select, .fc-field.is-invalid textarea');
 				if (firstInvalid) firstInvalid.focus();
 			} else {
@@ -125,6 +207,7 @@
 				var n = parseInt(bar.dataset.stepBar, 10);
 				bar.classList.toggle('is-active', n === currentStep);
 				bar.classList.toggle('is-completed', n < currentStep);
+				bar.disabled = n > currentStep;
 			});
 
 			var activeStepEl = form.querySelector('.fc-step[data-step="' + currentStep + '"]');
@@ -139,7 +222,17 @@
 			clearAlert();
 		}
 
-		// Live update summary when changing fields in Step 3
+		// Clickable completed progress bars to jump back quickly
+		bars.forEach(function (bar) {
+			bar.addEventListener('click', function () {
+				var targetStep = parseInt(bar.dataset.stepBar, 10);
+				if (targetStep && targetStep < currentStep) {
+					goToStep(targetStep);
+				}
+			});
+		});
+
+		// Live update summary on Step 3 changes
 		['metode_pelatihan', 'rencana_tanggal', 'kota_lokasi'].forEach(function (name) {
 			var el = form.querySelector('[name="' + name + '"]');
 			if (el) {
@@ -152,6 +245,7 @@
 		form.querySelectorAll('.fc-next-step').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				if (validateStep(currentStep)) {
+					saveDraft();
 					goToStep(currentStep + 1);
 				}
 			});
@@ -162,6 +256,37 @@
 				goToStep(currentStep - 1);
 			});
 		});
+
+		// Copy Reference Code button on Success State
+		if (copyBtn && successCode) {
+			copyBtn.addEventListener('click', function () {
+				var code = (successCode.textContent || '').trim();
+				if (!code) return;
+
+				var onCopied = function () {
+					var label = copyBtn.querySelector('span');
+					copyBtn.classList.add('is-copied');
+					if (label) label.textContent = 'Tersalin!';
+					window.FC.toast('success', 'Kode Disalin', 'Kode referensi ' + code + ' telah disalin ke clipboard.', 3200);
+					setTimeout(function () {
+						copyBtn.classList.remove('is-copied');
+						if (label) label.textContent = 'Salin';
+					}, 2200);
+				};
+
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(code).then(onCopied).catch(onCopied);
+				} else {
+					var tmp = document.createElement('input');
+					tmp.value = code;
+					document.body.appendChild(tmp);
+					tmp.select();
+					document.execCommand('copy');
+					document.body.removeChild(tmp);
+					onCopied();
+				}
+			});
+		}
 
 		// Submit handler
 		form.addEventListener('submit', function (e) {
@@ -199,6 +324,7 @@
 					if (json && json.success) {
 						var msg = json.data.message || 'Pendaftaran berhasil dikirim.';
 						var ref = json.data.ref_code || '';
+						clearDraft();
 						if (shell) shell.hidden = true;
 						if (successPanel) successPanel.hidden = false;
 						if (successMsg) successMsg.textContent = msg;
@@ -228,6 +354,9 @@
 								goToStep(firstErrStep);
 								showAlert('error', errMsg);
 							}
+							if (window.FC && window.FC.shakeInvalidFields) {
+								window.FC.shakeInvalidFields(form);
+							}
 						}
 					}
 				})
@@ -246,6 +375,7 @@
 		// Reset wizard to register another training
 		if (newBtn) {
 			newBtn.addEventListener('click', function () {
+				clearDraft();
 				form.reset();
 				form.querySelectorAll('.fc-field').forEach(function (fw) {
 					fw.classList.remove('is-valid', 'is-invalid');

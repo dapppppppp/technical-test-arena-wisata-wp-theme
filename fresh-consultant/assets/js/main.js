@@ -35,7 +35,8 @@
 				'<div class="fc-toast__title"></div>' +
 				'<p class="fc-toast__msg"></p>' +
 			'</div>' +
-			'<button type="button" class="fc-toast__close" aria-label="Tutup">&times;</button>';
+			'<button type="button" class="fc-toast__close" aria-label="Tutup">&times;</button>' +
+			(ms > 0 ? '<span class="fc-toast__progress" style="animation-duration:' + ms + 'ms"></span>' : '');
 
 		toast.querySelector('.fc-toast__title').textContent = title;
 		toast.querySelector('.fc-toast__msg').textContent = message;
@@ -244,10 +245,46 @@
 		});
 	};
 
+	/**
+	 * Trigger subtle shake animation on invalid fields.
+	 */
+	window.FC.shakeInvalidFields = function (scope) {
+		var root = scope || document;
+		var invalids = root.querySelectorAll('.fc-field.is-invalid');
+		invalids.forEach(function (fw) {
+			fw.classList.remove('is-shaking');
+			// Force reflow to restart animation reliably
+			void fw.offsetWidth;
+			fw.classList.add('is-shaking');
+			setTimeout(function () {
+				fw.classList.remove('is-shaking');
+			}, 400);
+		});
+	};
+
+	/**
+	 * Initialize floating Back-to-Top button.
+	 */
+	function initBackToTop() {
+		var btn = document.getElementById('fc-back-to-top');
+		if (!btn) return;
+
+		var onScroll = function () {
+			btn.classList.toggle('is-visible', window.scrollY > 420);
+		};
+
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		btn.addEventListener('click', function () {
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		});
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initStickyHeader();
 		initMobileDrawer();
 		initSearchModal();
+		initBackToTop();
 		window.FC.initReveal(document);
 	});
 })();

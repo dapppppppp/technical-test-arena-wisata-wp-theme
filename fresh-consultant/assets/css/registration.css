@@ -104,12 +104,24 @@
 }
 
 .fc-progress__bar {
-	height: 5px;
+	height: 6px;
+	width: 100%;
+	border: none;
+	padding: 0;
 	border-radius: 999px;
 	background-color: #E5E7EB;
 	overflow: hidden;
 	position: relative;
-	transition: background-color 0.35s var(--fc-ease);
+	cursor: default;
+	transition: background-color 0.35s var(--fc-ease), transform 0.2s ease;
+}
+
+.fc-progress__bar.is-completed {
+	cursor: pointer;
+}
+
+.fc-progress__bar.is-completed:hover {
+	transform: scaleY(1.35);
 }
 
 .fc-progress__bar.is-active,
@@ -121,10 +133,32 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	gap: 10px;
 	margin-top: 8px;
 	font-size: 0.8rem;
 	color: var(--fc-text-light);
 	font-weight: 500;
+}
+
+.fc-progress__right {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.fc-draft-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 9px;
+	border-radius: var(--fc-radius-pill);
+	background: var(--fc-primary-tint);
+	color: var(--fc-primary);
+	font-size: 0.72rem;
+	font-weight: 600;
+}
+
+.fc-draft-badge[hidden] {
+	display: none;
 }
 
 /* Steps Container & Smooth Step Animation */
@@ -240,8 +274,9 @@
 }
 
 .fc-reg-success__icon {
-	width: 68px;
-	height: 68px;
+	position: relative;
+	width: 72px;
+	height: 72px;
 	border-radius: 50%;
 	background-color: var(--fc-success-bg);
 	color: var(--fc-success);
@@ -249,6 +284,27 @@
 	align-items: center;
 	justify-content: center;
 	margin-bottom: 18px;
+	animation: fcSuccessPop 0.5s var(--fc-ease);
+}
+
+.fc-reg-success__ring {
+	position: absolute;
+	inset: -8px;
+	border-radius: 50%;
+	border: 2px solid var(--fc-success);
+	opacity: 0;
+	animation: fcSuccessRing 0.9s var(--fc-ease) 0.12s forwards;
+}
+
+@keyframes fcSuccessPop {
+	0% { transform: scale(0.5); opacity: 0; }
+	65% { transform: scale(1.1); opacity: 1; }
+	100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fcSuccessRing {
+	0% { transform: scale(0.8); opacity: 0.75; }
+	100% { transform: scale(1.38); opacity: 0; }
 }
 
 .fc-reg-success__icon svg {
@@ -270,14 +326,39 @@
 .fc-reg-success__ref {
 	display: inline-flex;
 	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
 	gap: 8px;
 	background: var(--fc-primary-tint);
 	border: 1px solid var(--fc-primary-soft);
 	color: var(--fc-primary);
-	padding: 10px 20px;
+	padding: 8px 10px 8px 18px;
 	border-radius: var(--fc-radius-pill);
 	font-size: 0.88rem;
 	margin-bottom: 26px;
+}
+
+.fc-copy-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	border: none;
+	background: var(--fc-primary);
+	color: var(--fc-white);
+	font-size: 0.76rem;
+	font-weight: 600;
+	padding: 6px 12px;
+	border-radius: var(--fc-radius-pill);
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fc-copy-btn:hover {
+	background: var(--fc-primary-hover);
+	transform: translateY(-1px);
+}
+
+.fc-copy-btn.is-copied {
+	background: var(--fc-success);
 }
 
 .fc-reg-success__actions {

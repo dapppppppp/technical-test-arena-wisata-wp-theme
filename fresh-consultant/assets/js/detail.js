@@ -229,6 +229,9 @@
 
 			if (!allValid) {
 				showInlineAlert('error', 'Mohon lengkapi seluruh kolom wajib dengan format yang benar.');
+				if (window.FC && window.FC.shakeInvalidFields) {
+					window.FC.shakeInvalidFields(form);
+				}
 				var firstInvalid = form.querySelector('.fc-field.is-invalid input');
 				if (firstInvalid) firstInvalid.focus();
 				return;

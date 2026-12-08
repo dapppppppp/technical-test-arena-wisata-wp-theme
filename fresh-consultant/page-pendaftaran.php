@@ -46,16 +46,19 @@ $training_options = get_posts(
 				<div id="fc-multistep-shell">
 					<h2 class="fc-reg-body__title"><?php esc_html_e( 'Daftarkan kebutuhan pelatihan Anda', 'fresh-consultant' ); ?></h2>
 
-					<!-- 3-Segment Progress Indicator -->
+					<!-- 3-Segment Clickable Progress Indicator -->
 					<div class="fc-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="<?php esc_attr_e( 'Kemajuan pendaftaran', 'fresh-consultant' ); ?>">
 						<div class="fc-progress__bars">
-							<span class="fc-progress__bar is-active" data-step-bar="1"></span>
-							<span class="fc-progress__bar" data-step-bar="2"></span>
-							<span class="fc-progress__bar" data-step-bar="3"></span>
+							<button type="button" class="fc-progress__bar is-active" data-step-bar="1" aria-label="<?php esc_attr_e( 'Langkah 1: Kebutuhan Pelatihan', 'fresh-consultant' ); ?>"></button>
+							<button type="button" class="fc-progress__bar" data-step-bar="2" aria-label="<?php esc_attr_e( 'Langkah 2: Data Pemohon', 'fresh-consultant' ); ?>"></button>
+							<button type="button" class="fc-progress__bar" data-step-bar="3" aria-label="<?php esc_attr_e( 'Langkah 3: Jadwal dan Konfirmasi', 'fresh-consultant' ); ?>"></button>
 						</div>
 						<div class="fc-progress__meta">
 							<span id="fc-step-counter"><?php esc_html_e( 'Langkah 1 dari 3', 'fresh-consultant' ); ?></span>
-							<span id="fc-step-label"><?php esc_html_e( 'Kebutuhan Pelatihan', 'fresh-consultant' ); ?></span>
+							<div class="fc-progress__right">
+								<span id="fc-draft-badge" class="fc-draft-badge" hidden><?php esc_html_e( 'Draft tersimpan', 'fresh-consultant' ); ?></span>
+								<span id="fc-step-label"><?php esc_html_e( 'Kebutuhan Pelatihan', 'fresh-consultant' ); ?></span>
+							</div>
 						</div>
 					</div>
 
@@ -258,6 +261,7 @@ $training_options = get_posts(
 				<!-- Success State Panel (shown after AJAX submit succeeds) -->
 				<div id="fc-reg-success" class="fc-reg-success" hidden>
 					<div class="fc-reg-success__icon">
+						<span class="fc-reg-success__ring" aria-hidden="true"></span>
 						<?php echo fc_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</div>
 					<h3><?php esc_html_e( 'Pendaftaran Berhasil Dikirim!', 'fresh-consultant' ); ?></h3>
@@ -265,6 +269,10 @@ $training_options = get_posts(
 					<div class="fc-reg-success__ref">
 						<span><?php esc_html_e( 'Kode Referensi:', 'fresh-consultant' ); ?></span>
 						<strong id="fc-reg-success-code"></strong>
+						<button type="button" id="fc-copy-ref-btn" class="fc-copy-btn" aria-label="<?php esc_attr_e( 'Salin kode referensi', 'fresh-consultant' ); ?>">
+							<?php echo fc_icon( 'copy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<span><?php esc_html_e( 'Salin', 'fresh-consultant' ); ?></span>
+						</button>
 					</div>
 					<div class="fc-reg-success__actions">
 						<button type="button" id="fc-reg-new-btn" class="fc-btn fc-btn--primary">
