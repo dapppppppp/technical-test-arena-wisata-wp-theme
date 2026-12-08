@@ -22,9 +22,7 @@ $current_sort     = isset( $_GET['sort'] ) ? sanitize_text_field( wp_unslash( $_
 $cert_page    = isset( $_GET['cert_page'] ) ? max( 1, absint( $_GET['cert_page'] ) ) : 1;
 $noncert_page = isset( $_GET['noncert_page'] ) ? max( 1, absint( $_GET['noncert_page'] ) ) : 1;
 
-$hero_eyebrow = fc_get_option( 'hero_eyebrow' );
-$hero_title   = fc_get_option( 'hero_title' );
-$hero_image   = fc_get_option( 'hero_image' );
+$hero_slides = fc_get_hero_slides();
 
 $terms_kategori = get_terms( array( 'taxonomy' => 'kategori_pelatihan', 'hide_empty' => false ) );
 $terms_metode   = get_terms( array( 'taxonomy' => 'metode_pelatihan', 'hide_empty' => false ) );
@@ -46,15 +44,66 @@ $show_cert    = ( '' === $current_sert || 'sertifikasi' === $current_sert );
 $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 ?>
 
-<!-- Hero Banner -->
-<section class="fc-hero" style="background-image: url('<?php echo esc_url( $hero_image ); ?>');">
-	<div class="fc-hero__overlay"></div>
-	<div class="fc-container fc-hero__content">
-		<span class="fc-hero__eyebrow fc-reveal"><?php echo esc_html( $hero_eyebrow ); ?></span>
-		<h1 class="fc-hero__title fc-reveal">
-			<span class="fc-hero__accent" aria-hidden="true"></span>
-			<span><?php echo nl2br( esc_html( $hero_title ) ); ?></span>
-		</h1>
+<!-- Hero Carousel Banner -->
+<section class="fc-hero fc-hero-carousel" id="fc-hero-carousel" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Sorotan Program Pelatihan', 'fresh-consultant' ); ?>" data-autoplay="6000">
+	<div class="fc-hero-slides">
+		<?php foreach ( $hero_slides as $idx => $slide ) : ?>
+			<?php $is_first = ( 0 === $idx ); ?>
+			<div
+				class="fc-hero-slide <?php echo $is_first ? 'is-active' : ''; ?>"
+				role="group"
+				aria-roledescription="slide"
+				aria-label="<?php echo esc_attr( sprintf( '%d dari %d', $idx + 1, count( $hero_slides ) ) ); ?>"
+				aria-hidden="<?php echo $is_first ? 'false' : 'true'; ?>"
+			>
+				<div class="fc-hero-slide__bg" style="background-image: url('<?php echo esc_url( $slide['image'] ); ?>');"></div>
+				<div class="fc-hero__overlay"></div>
+				<div class="fc-container fc-hero__content">
+					<span class="fc-hero__eyebrow"><?php echo esc_html( $slide['eyebrow'] ); ?></span>
+					<?php if ( $is_first ) : ?>
+						<h1 class="fc-hero__title">
+							<span class="fc-hero__accent" aria-hidden="true"></span>
+							<span><?php echo nl2br( esc_html( $slide['title'] ) ); ?></span>
+						</h1>
+					<?php else : ?>
+						<h2 class="fc-hero__title">
+							<span class="fc-hero__accent" aria-hidden="true"></span>
+							<span><?php echo nl2br( esc_html( $slide['title'] ) ); ?></span>
+						</h2>
+					<?php endif; ?>
+				</div>
+			</div>
+		<?php endforeach; ?>
+	</div>
+
+	<!-- Carousel Controls & Progress Dots -->
+	<div class="fc-hero-controls">
+		<div class="fc-container fc-hero-controls__inner">
+			<div class="fc-hero-dots" role="tablist" aria-label="<?php esc_attr_e( 'Pilih slide hero', 'fresh-consultant' ); ?>">
+				<?php foreach ( $hero_slides as $idx => $slide ) : ?>
+					<button
+						type="button"
+						class="fc-hero-dot <?php echo 0 === $idx ? 'is-active' : ''; ?>"
+						role="tab"
+						aria-selected="<?php echo 0 === $idx ? 'true' : 'false'; ?>"
+						aria-label="<?php echo esc_attr( sprintf( 'Slide %d: %s', $idx + 1, $slide['eyebrow'] ) ); ?>"
+						data-slide-to="<?php echo esc_attr( $idx ); ?>"
+					>
+						<span class="fc-hero-dot__fill"></span>
+					</button>
+				<?php endforeach; ?>
+				<span class="fc-hero-counter" id="fc-hero-counter" aria-live="off">01 / <?php echo esc_html( sprintf( '%02d', count( $hero_slides ) ) ); ?></span>
+			</div>
+
+			<div class="fc-hero-arrows">
+				<button type="button" class="fc-hero-arrow" data-hero-prev aria-label="<?php esc_attr_e( 'Slide sebelumnya', 'fresh-consultant' ); ?>">
+					<?php echo fc_icon( 'chevron-left' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</button>
+				<button type="button" class="fc-hero-arrow" data-hero-next aria-label="<?php esc_attr_e( 'Slide berikutnya', 'fresh-consultant' ); ?>">
+					<?php echo fc_icon( 'chevron-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</button>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -152,6 +201,9 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 					<?php esc_html_e( 'Reset Filter', 'fresh-consultant' ); ?>
 				</button>
 			</div>
+
+			<!-- Active Filter Chips (rendered dynamically when filters are applied) -->
+			<div id="fc-active-chips" class="fc-active-chips" aria-live="polite" hidden></div>
 		</form>
 	</div>
 </section>
@@ -161,7 +213,9 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 	<div class="fc-container">
 		<div class="fc-section-head">
 			<h2 class="fc-section-title"><?php esc_html_e( 'Sertifikasi', 'fresh-consultant' ); ?></h2>
-			<span class="fc-section-count" id="fc-count-sertifikasi" aria-live="polite"></span>
+			<span class="fc-section-count" id="fc-count-sertifikasi" aria-live="polite">
+				<?php echo esc_html( sprintf( '%d program', (int) $q_cert->found_posts ) ); ?>
+			</span>
 		</div>
 
 		<div id="fc-grid-sertifikasi" class="fc-training-grid" data-section="sertifikasi">
@@ -203,7 +257,9 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 	<div class="fc-container">
 		<div class="fc-section-head">
 			<h2 class="fc-section-title"><?php esc_html_e( 'Non Sertifikasi', 'fresh-consultant' ); ?></h2>
-			<span class="fc-section-count" id="fc-count-non-sertifikasi" aria-live="polite"></span>
+			<span class="fc-section-count" id="fc-count-non-sertifikasi" aria-live="polite">
+				<?php echo esc_html( sprintf( '%d program', (int) $q_noncert->found_posts ) ); ?>
+			</span>
 		</div>
 
 		<div id="fc-grid-non-sertifikasi" class="fc-training-grid" data-section="non-sertifikasi">

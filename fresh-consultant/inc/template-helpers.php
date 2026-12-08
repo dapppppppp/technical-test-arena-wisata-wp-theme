@@ -120,6 +120,7 @@ function fc_icon( $name, $class = '' ) {
 		'menu'          => '<svg class="' . esc_attr( $cls ) . '" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
 		'close'         => '<svg class="' . esc_attr( $cls ) . '" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
 		'alert-circle'  => '<svg class="' . esc_attr( $cls ) . '" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
+		'copy'          => '<svg class="' . esc_attr( $cls ) . '" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
 		'linkedin'      => '<svg class="' . esc_attr( $cls ) . '" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>',
 		'instagram'     => '<svg class="' . esc_attr( $cls ) . '" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>',
 		'facebook'      => '<svg class="' . esc_attr( $cls ) . '" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>',
@@ -237,6 +238,31 @@ function fc_get_term_slug( $post_id, $taxonomy, $fallback = '' ) {
 		return $terms[0]->slug;
 	}
 	return $fallback;
+}
+
+/**
+ * Get Hero Carousel slides for the homepage catalog (customizable via Customizer).
+ *
+ * @return array
+ */
+function fc_get_hero_slides() {
+	return array(
+		array(
+			'eyebrow' => fc_get_option( 'hero_eyebrow', 'Program Pelatihan' ),
+			'title'   => fc_get_option( 'hero_title', "Kembangkan Kompetensi, Siapkan\nDiri untuk Tantangan Profesional" ),
+			'image'   => fc_get_option( 'hero_image', FC_THEME_URI . '/assets/images/hero-training.jpg' ),
+		),
+		array(
+			'eyebrow' => fc_get_option( 'hero_slide2_eyebrow', 'Sertifikasi KEMNAKER RI' ),
+			'title'   => fc_get_option( 'hero_slide2_title', "Pembinaan K3 Resmi Bersama\nInstruktur Praktisi Berpengalaman" ),
+			'image'   => fc_get_option( 'hero_slide2_image', FC_THEME_URI . '/assets/images/hero-slide-2.jpg' ),
+		),
+		array(
+			'eyebrow' => fc_get_option( 'hero_slide3_eyebrow', 'In-House & Corporate Training' ),
+			'title'   => fc_get_option( 'hero_slide3_title', "Bangun Budaya Keselamatan dan\nStandar Mutu ISO Perusahaan Anda" ),
+			'image'   => fc_get_option( 'hero_slide3_image', FC_THEME_URI . '/assets/images/hero-slide-3.jpg' ),
+		),
+	);
 }
 
 /**

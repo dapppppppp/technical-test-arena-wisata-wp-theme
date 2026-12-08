@@ -77,11 +77,77 @@ function fc_customize_register( $wp_customize ) {
 			$wp_customize,
 			'fc_hero_image',
 			array(
-				'label'   => __( 'Gambar Background Hero', 'fresh-consultant' ),
+				'label'   => __( 'Gambar Slide 1 (Utama)', 'fresh-consultant' ),
 				'section' => 'fc_hero_section',
 			)
 		)
 	);
+
+	// Additional Carousel Slides (Slide 2 & Slide 3)
+	$extra_slides = array(
+		2 => array(
+			'eyebrow' => 'Sertifikasi KEMNAKER RI',
+			'title'   => "Pembinaan K3 Resmi Bersama\nInstruktur Praktisi Berpengalaman",
+			'image'   => FC_THEME_URI . '/assets/images/hero-slide-2.jpg',
+		),
+		3 => array(
+			'eyebrow' => 'In-House & Corporate Training',
+			'title'   => "Bangun Budaya Keselamatan dan\nStandar Mutu ISO Perusahaan Anda",
+			'image'   => FC_THEME_URI . '/assets/images/hero-slide-3.jpg',
+		),
+	);
+
+	foreach ( $extra_slides as $num => $cfg ) {
+		$wp_customize->add_setting(
+			"fc_hero_slide{$num}_eyebrow",
+			array(
+				'default'           => $cfg['eyebrow'],
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+		$wp_customize->add_control(
+			"fc_hero_slide{$num}_eyebrow",
+			array(
+				'label'   => sprintf( __( 'Label Atas Slide %d', 'fresh-consultant' ), $num ),
+				'section' => 'fc_hero_section',
+				'type'    => 'text',
+			)
+		);
+
+		$wp_customize->add_setting(
+			"fc_hero_slide{$num}_title",
+			array(
+				'default'           => $cfg['title'],
+				'sanitize_callback' => 'sanitize_textarea_field',
+			)
+		);
+		$wp_customize->add_control(
+			"fc_hero_slide{$num}_title",
+			array(
+				'label'   => sprintf( __( 'Judul Slide %d', 'fresh-consultant' ), $num ),
+				'section' => 'fc_hero_section',
+				'type'    => 'textarea',
+			)
+		);
+
+		$wp_customize->add_setting(
+			"fc_hero_slide{$num}_image",
+			array(
+				'default'           => $cfg['image'],
+				'sanitize_callback' => 'esc_url_raw',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Image_Control(
+				$wp_customize,
+				"fc_hero_slide{$num}_image",
+				array(
+					'label'   => sprintf( __( 'Gambar Slide %d', 'fresh-consultant' ), $num ),
+					'section' => 'fc_hero_section',
+				)
+			)
+		);
+	}
 
 	// 2. Header CTA Section
 	$wp_customize->add_section(
