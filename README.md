@@ -115,26 +115,27 @@ Buka `http://localhost:8080`, selesaikan wizard instalasi awal WordPress (1 meni
 
 ---
 
-## Penjelasan Penggunaan AI & Perbaikan Mandiri
+## Penjelasan Penggunaan AI & Peran Kandidat
 
-Sesuai ketentuan teknis tes, berikut penjelasan transparan mengenai bagian yang dibantu oleh AI dan bagian yang ditinjau, disesuaikan, serta diperbaiki secara mandiri:
+Sesuai ketentuan teknis tes, saya menyampaikan secara jujur dan transparan bagaimana AI digunakan dalam pengerjaan proyek ini:
 
-### Bagian yang Dibantu AI
-1. **Perancangan & Scaffolding Awal Tema WordPress**: penyusunan struktur file modular tema (`functions.php`, pemisahan `inc/`, `template-parts/`, dan pemuatan kondisional CSS/JS per halaman).
-2. **Boilerplate Backend WordPress**: pembuatan kerangka registrasi *Custom Post Type* (`pelatihan`, `pendaftaran`), 4 *Custom Taxonomies*, *Native Meta Boxes*, panel *Customizer*, serta endpoint `wp_ajax` / `wp_ajax_nopriv`.
-3. **Penyusunan CSS Modular & JavaScript Awal**: token warna/spacing (`variables.css`), struktur komponen kartu horizontal, logika transisi langkah wizard, dan generator data demo (`demo-seeder.php`).
+### Bagian yang Dikerjakan oleh AI (Penulisan Kode & Implementasi)
+Sebagian besar penulisan kode (PHP, HTML, CSS, dan JavaScript) dalam proyek ini dihasilkan dengan bantuan AI (*AI coding assistant*), meliputi:
+1. **Struktur & Kode Tema WordPress**: pembuatan file template (`front-page.php`, `single-pelatihan.php`, `page-pendaftaran.php`, `header.php`, `footer.php`, `search.php`, `404.php`), pemisahan modul di `inc/` dan `template-parts/`, serta konfigurasi `blueprint.json` dan `docker-compose.yml`.
+2. **Backend WordPress**: implementasi *Custom Post Types* (`pelatihan`, `pendaftaran`), 4 *Custom Taxonomies*, *Native Meta Boxes*, panel *WordPress Customizer*, endpoint AJAX (`wp_ajax` / `wp_ajax_nopriv`) dengan proteksi CSRF Nonce & validasi server-side, serta generator data demo (`demo-seeder.php`).
+3. **Styling & Interaktivitas Frontend**: penulisan CSS modular responsif (`assets/css/`), animasi & transisi (Hero Carousel, Skeleton Shimmer, Reading Progress Bar, validasi *shake*, *countdown toast*), serta skrip JavaScript (`assets/js/`) untuk AJAX filter/pagination, akordeon kurikulum, pilih jadwal interaktif, dan form 3 langkah ber-auto-save.
+4. **Pengolahan Aset & Dokumentasi Awal**: ekstraksi logo/badge dari gambar mockup referensi, penyiapan foto pelengkap carousel, dan penyusunan dokumentasi awal.
 
-### Bagian yang Ditinjau, Diperbaiki, & Disesuaikan Sendiri
-1. **Perancangan Alur Langkah 2 & Langkah 3 pada Formulir Pendaftaran**: desain referensi hanya menampilkan *Langkah 1 dari 3* (`Informasi Pelatihan`). Saya merancang alur lanjutan yang logis dan konsisten secara visual untuk *Langkah 2 (Data Pemohon / PIC)* serta *Langkah 3 (Preferensi Jadwal, Catatan, & Ringkasan Data Live)* hingga tampilan konfirmasi kode referensi setelah submit.
-2. **Audit & Perbaikan Detail Mockup**:
-   - Memperbaiki typo teks yang ada di referensi desain (`Lengkapi date secara bertahap` → `Lengkapi data secara bertahap`, `Masukkan nama peruhsaan` → `Masukkan nama perusahaan`).
-   - Merapikan penamaan grup kurikulum TKBT dari dua grup duplikat `Kelompok Dasar` menjadi hierarki standar `Kelompok Dasar`, `Kelompok Inti`, dan `Kelompok Penunjang`.
-   - Menyiapkan aset logo transparan (varian putih & biru), badge footer (*ALPK3 Indonesia*, *ISO 9001:2015*, *ISO 45001:2018*), serta penyesuaian kode warna langsung dari desain (`#1D4EA3`, `#E8EEF8`, `#000D27`, `#141B34`, `#22C55E`).
-3. **Verifikasi Visual, Perbaikan Responsif, & Uji End-to-End**:
-   - **Perbaikan `IntersectionObserver` scroll-reveal (`assets/js/main.js`)**: menyesuaikan `threshold` dan `rootMargin` (`0px 0px 80px 0px`) setelah hasil render layar 1200×900 menunjukkan baris kartu pertama di tepi bawah viewport terlambat tampil.
-   - **Penyelarasan Gradien Panel Kiri Pendaftaran (`assets/css/registration.css`)**: menghapus `min-height: 100vh` berlebih yang menimbulkan ruang kosong vertikal dan memperhalus gradien transisi antara panel navy atas dan foto pekerja agar menyatu mulus.
-   - **Perbaikan Overflow Mobile (`assets/css/base.css`, `catalog.css`)**: menambahkan `overflow-x: clip` serta `min-width: 0` dan `overflow-wrap: break-word` pada judul hero agar tidak terjadi pergeseran horizontal di layar sempit.
-   - **Pengujian Fungsional & Keamanan Endpoint**: menguji langsung di WordPress lokal untuk memastikan nol error PHP pada seluruh rute, proteksi CSRF mengembalikan `HTTP 403` jika nonce tidak valid, validasi server-side mengembalikan `HTTP 422` untuk input tidak lengkap, filter/search/pagination AJAX mengembalikan jumlah data yang akurat, serta kedua formulir berhasil menyimpan record baru ke CPT `pendaftaran` di WP Admin.
-4. **Peningkatan Nilai Tambah UX & Interaktivitas**:
-   - Menambahkan **Hero Carousel 3 slide** pada halaman Beranda lengkap dengan dukungan kustomisasi di WordPress Customizer, *pause on hover*, *touch swipe*, dan indikator progress bar.
-   - Menambahkan **Skeleton Shimmer Loading Cards**, **Active Filter Chips**, **URL Query Sync**, **Reading Progress Bar**, **Pilih Jadwal Interaktif**, **Auto-Save Draft (`localStorage`)**, animasi validasi *shake*, *countdown toast*, **Copy Kode Referensi**, serta **JSON-LD Schema.org `Course`** tanpa mengubah konsistensi visual terhadap desain referensi.
+### Peran Saya (Review, Arahan Teknis, & Pengawalan AI)
+Dalam seluruh proses pengembangan, saya bertindak aktif **mengarahkan, mereview, menguji, dan mengawal AI** di setiap tahap agar hasilnya tepat sasaran dan sesuai kebutuhan proyek:
+1. **Menentukan Arah Arsitektur & Lingkungan Pengembangan**:
+   - Memulai dengan diskusi perencanaan terlebih dahulu sebelum kode ditulis, menyepakati stack standar WordPress (PHP, HTML5, CSS3, Vanilla JS) tanpa ketergantungan plugin eksternal, serta memilih **WordPress Playground via Node.js** sebagai lingkungan pengujian lokal.
+   - Memeriksa kesesuaian identitas brand pada desain referensi (*Fresh Consultant / PT Fresh Galang Mandiri*) dengan konteks soal tes, serta mengawal perbaikan typo yang ada pada desain referensi (`Lengkapi date` → `Lengkapi data`, `nama peruhsaan` → `nama perusahaan`) dan perapian kelompok kurikulum (*Kelompok Dasar*, *Kelompok Inti*, *Kelompok Penunjang*).
+2. **Mengawal Ruang Lingkup Fitur & Keputusan Produk**:
+   - Menyetujui dan merancang alur lanjutan **Langkah 2 (Data Pemohon / PIC)** dan **Langkah 3 (Preferensi Jadwal & Konfirmasi)** pada formulir pendaftaran yang belum tersedia pada mockup.
+   - Menghentikan perubahan langsung sebelum disepakati (*review-first workflow*) ketika merencanakan fitur nilai tambah: memilih fitur UX yang relevan (poin 1–11 seperti *Skeleton Shimmer*, *Active Filter Chips*, *URL Sync*, *Reading Progress Bar*, *Pilih Jadwal Interaktif*, *Auto-Save Draft*, *Copy Kode Referensi*) dan secara sadar **menolak** fitur yang berada di luar kebutuhan inti (*Export CSV* admin).
+   - Mengusulkan langsung penambahan **Hero Carousel 3 slide** pada bagian *Program Pelatihan* di halaman Beranda agar tampilan awal lebih dinamis dan menarik.
+   - Mengusulkan langsung penambahan kontrol **selector jumlah tampilan per halaman (`10`, `12`, `15`, `20` / halaman)** beserta indikator rentang (`1–10 / 45 program`, dst.) dan memperluas data demo menjadi 90 program agar seluruh opsi pagination dapat diuji nyata.
+3. **Review Kualitas Kode, Pengujian, & Evaluasi Arsitektur**:
+   - Meninjau hasil implementasi langsung pada kode dan tampilan (desktop & mobile), mengawal perbaikan bug visual (threshold *scroll-reveal*, gradien panel kiri halaman pendaftaran, pencegahan *horizontal overflow* di mobile), serta memastikan nol error PHP dan semua endpoint AJAX bekerja dengan validasi & proteksi CSRF yang benar.
+   - Melakukan evaluasi jujur terhadap arsitektur kode (modular prosedural dengan pemisahan tanggung jawab yang bersih) dan memastikan seluruh riwayat pengembangan tercatat bertahap di Git sebelum publikasi ke GitHub.
