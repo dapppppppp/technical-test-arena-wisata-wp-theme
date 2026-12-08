@@ -9,23 +9,26 @@ Tema ini dikembangkan dengan pendekatan **Zero External Plugin Dependency** (sel
 ## Fitur Utama & Nilai Tambah
 
 ### 1. Halaman Katalog Program Pelatihan (`front-page.php` / `archive-pelatihan.php`)
-- **Hero Banner & Header Transparan → Solid Sticky**: header transparan berlogo putih di atas hero yang bertransisi mulus menjadi header solid putih berlogo biru saat halaman di-scroll.
-- **Pencarian & Filter AJAX Real-Time**: pencarian kata kunci (dengan *debounce*) + 5 filter dropdown (*Kategori*, *Metode*, *Sertifikasi*, *Lokasi*, *Urutkan*) + tombol *Reset Filter* tanpa reload halaman.
-- **2 Section Independen**: **Sertifikasi** (latar putih) dan **Non Sertifikasi** (latar biru muda `#E8EEF8` dengan ornamen kurva dekoratif), masing-masing dilengkapi **pagination AJAX independen**.
+- **Interactive 3-Slide Hero Carousel**: carousel interaktif pada banner *Program Pelatihan* dengan transisi crossfade, efek *Ken Burns* halus, *auto-play* 6 detik (*pause on hover* & *tab hidden*), indikator progress bar + counter (`01 / 03`), kontrol panah, navigasi keyboard, dan *touch swipe* mobile (dapat dikustomisasi lewat WordPress Customizer).
+- **Header Transparan → Solid Sticky**: header transparan berlogo putih di atas hero yang bertransisi mulus menjadi header solid putih berlogo biru saat halaman di-scroll.
+- **Pencarian & Filter AJAX Real-Time**: pencarian kata kunci (*debounce*), 5 filter dropdown (*Kategori*, *Metode*, *Sertifikasi*, *Lokasi*, *Urutkan*), **Skeleton Shimmer Loading Cards**, **Active Filter Chips** (hapus filter satuan), **URL Query Sync** (`history.replaceState` agar filter tahan refresh/share link), dan **animasi stagger** pada kartu hasil filter.
+- **2 Section Independen**: **Sertifikasi** (latar putih) dan **Non Sertifikasi** (latar biru muda `#E8EEF8` dengan ornamen kurva dekoratif), masing-masing dilengkapi penghitung jumlah program & **pagination AJAX independen**.
 
 ### 2. Halaman Detail Program Pelatihan (`single-pelatihan.php`)
-- **Hero Detail & Info Strip**: judul program, badge sertifikat kompetensi, CTA smooth-scroll ke form, gambar detail, serta strip tanggal, metode, dan lokasi.
+- **Reading Progress Bar, Breadcrumb & SEO Schema**: indikator progres baca tipis di bawah header, navigasi breadcrumb, dekorasi grid arsitektural pada bingkai foto hero, serta **JSON-LD Schema.org `Course`** otomatis untuk SEO teknis.
 - **Sticky Sub-Navigation Tabs + Scroll-Spy**: navigasi otomatis menyorot tab aktif (`Overview`, `Kurikulum`, `Persyaratan`, `Fasilitas`, `Training Method`, `Jadwal`) saat pengguna men-scroll halaman.
-- **Kurikulum Akordeon Interaktif**: modul pelatihan dikelompokkan per kategori (*Kelompok Dasar*, *Kelompok Inti*, *Kelompok Penunjang*) dengan animasi buka/tutup halus.
-- **Sticky Quick Registration Form**: formulir pendaftaran cepat dengan *Judul Pelatihan* terisi otomatis (*auto-prefill*), validasi real-time di frontend dan server-side (`HTTP 422`), perlindungan CSRF Nonce + Honeypot, notifikasi inline & toast sukses/gagal, serta penyimpanan otomatis ke database WordPress.
-- **Pelatihan Terkait**: menampilkan 3 program pelatihan relevan di bagian bawah halaman.
+- **Kurikulum Akordeon Interaktif**: modul pelatihan per kelompok lengkap dengan ringkasan otomatis (*Jumlah Kelompok · Jumlah Modul · Total JP*) dan tombol **Tutup Semua / Buka Semua**.
+- **Pilih Jadwal Interaktif**: tombol **Pilih Jadwal** pada setiap baris tabel jadwal yang otomatis menyorot baris pilihan, mengisi kolom *Pesan* pada Quick Form kanan, melakukan *smooth scroll* ke form dengan efek *pulse highlight*, dan menampilkan toast notifikasi.
+- **Sticky Quick Registration Form**: formulir pendaftaran cepat dengan *Judul Pelatihan* auto-prefill, validasi real-time (ikon centang valid & animasi *shake* saat invalid) + validasi server-side (`HTTP 422`), perlindungan CSRF Nonce + Honeypot, notifikasi inline & toast ber-countdown progress bar, serta penyimpanan otomatis ke database WordPress.
+- **Pelatihan Terkait & Back-to-Top**: 3 program pelatihan relevan di bagian bawah halaman dan tombol melayang **Kembali ke Atas** di seluruh halaman.
 
 ### 3. Halaman Pendaftaran Pelatihan Multi-Step 3 Langkah (`page-pendaftaran.php`)
-- **Wizard 3 Langkah** dengan *progress bar* hijau bertahap:
-  1. **Langkah 1 — Kebutuhan Pelatihan**: Judul Pelatihan (dengan *datalist autocomplete* dari database pelatihan & dukungan query `?pelatihan=...`), Jumlah Peserta, dan Nama Perusahaan (`*`).
+- **Wizard 3 Langkah dengan Clickable Progress Stepper**:
+  1. **Langkah 1 — Kebutuhan Pelatihan**: Judul Pelatihan (*datalist autocomplete* dari database pelatihan & dukungan query `?pelatihan=...`), Jumlah Peserta, dan Nama Perusahaan (`*`).
   2. **Langkah 2 — Data Pemohon / PIC**: Nama Lengkap (`*`), Jabatan/Divisi, Email (`*`), dan No. HP/WhatsApp (`*`).
   3. **Langkah 3 — Preferensi Jadwal & Konfirmasi**: Metode Pelatihan, Rencana Tanggal, Kota/Lokasi, Catatan Tambahan, serta **Ringkasan Data Live** sebelum dikirim.
-- **Success State Interaktif**: menampilkan kode referensi pendaftaran unik (contoh: `FC-20261207-XXXXX`) dan notifikasi toast.
+- **Auto-Save Draft (`localStorage`)**: isian formulir tersimpan sementara secara otomatis agar data tidak hilang jika halaman tidak sengaja dimuat ulang (dan dibersihkan otomatis saat pendaftaran terkirim).
+- **Success State Interaktif**: ikon centang beranimasi *pop & ring burst*, kode referensi unik (`FC-...`), dan tombol **Salin Kode Referensi** ke clipboard.
 
 ### 4. Backend WordPress Fullstack (WP Admin)
 - **CPT `pelatihan`** + 4 Taksonomi (`kategori_pelatihan`, `metode_pelatihan`, `jenis_sertifikasi`, `lokasi_pelatihan`).
@@ -132,3 +135,6 @@ Sesuai ketentuan teknis tes, berikut penjelasan transparan mengenai bagian yang 
    - **Penyelarasan Gradien Panel Kiri Pendaftaran (`assets/css/registration.css`)**: menghapus `min-height: 100vh` berlebih yang menimbulkan ruang kosong vertikal dan memperhalus gradien transisi antara panel navy atas dan foto pekerja agar menyatu mulus.
    - **Perbaikan Overflow Mobile (`assets/css/base.css`, `catalog.css`)**: menambahkan `overflow-x: clip` serta `min-width: 0` dan `overflow-wrap: break-word` pada judul hero agar tidak terjadi pergeseran horizontal di layar sempit.
    - **Pengujian Fungsional & Keamanan Endpoint**: menguji langsung di WordPress lokal untuk memastikan nol error PHP pada seluruh rute, proteksi CSRF mengembalikan `HTTP 403` jika nonce tidak valid, validasi server-side mengembalikan `HTTP 422` untuk input tidak lengkap, filter/search/pagination AJAX mengembalikan jumlah data yang akurat, serta kedua formulir berhasil menyimpan record baru ke CPT `pendaftaran` di WP Admin.
+4. **Peningkatan Nilai Tambah UX & Interaktivitas**:
+   - Menambahkan **Hero Carousel 3 slide** pada halaman Beranda lengkap dengan dukungan kustomisasi di WordPress Customizer, *pause on hover*, *touch swipe*, dan indikator progress bar.
+   - Menambahkan **Skeleton Shimmer Loading Cards**, **Active Filter Chips**, **URL Query Sync**, **Reading Progress Bar**, **Pilih Jadwal Interaktif**, **Auto-Save Draft (`localStorage`)**, animasi validasi *shake*, *countdown toast*, **Copy Kode Referensi**, serta **JSON-LD Schema.org `Course`** tanpa mengubah konsistensi visual terhadap desain referensi.
