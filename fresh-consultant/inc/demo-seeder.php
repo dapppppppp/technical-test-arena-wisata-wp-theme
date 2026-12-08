@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array Summary counts.
  */
 function fc_run_demo_seeder( $force = false ) {
-	if ( ! $force && get_option( 'fc_demo_seeded_v1' ) ) {
+	if ( ! $force && get_option( 'fc_demo_seeded_v2' ) ) {
 		return array( 'status' => 'already_seeded' );
 	}
 
@@ -307,6 +307,53 @@ function fc_run_demo_seeder( $force = false ) {
 		),
 	);
 
+	// Additional realistic Sertifikasi programs (total 45 items -> supports 10/12/15/20 per page across multiple pages)
+	$extra_sertifikasi_titles = array(
+		array( 'Pembinaan & Sertifikasi Teknisi K3 Listrik KEMNAKER RI', 'k3-safety', 'offline', 'Offline', 'jakarta', '5 November 2026', '2026-11-05' ),
+		array( 'Pelatihan & Sertifikasi Operator Mobile Crane Kelas 2', 'k3-safety', 'offline', 'Offline', 'surabaya', '8 November 2026', '2026-11-08' ),
+		array( 'Pembinaan & Sertifikasi Operator Overhead Crane Kelas 3', 'k3-safety', 'offline', 'Offline', 'yogyakarta', '10 November 2026', '2026-11-10' ),
+		array( 'Sertifikasi Petugas K3 Kebakaran Kelas C (Regu Penanggulangan)', 'k3-safety', 'hybrid', 'Hybrid', 'bandung', '12 November 2026', '2026-11-12' ),
+		array( 'Pembinaan Ahli K3 Kebakaran Kelas A KEMNAKER RI', 'k3-safety', 'online', 'Online', 'yogyakarta', '15 November 2026', '2026-11-15' ),
+		array( 'Sertifikasi Operator Boiler (Pesawat Uap) Kelas 1', 'k3-safety', 'offline', 'Offline', 'jakarta', '18 November 2026', '2026-11-18' ),
+		array( 'Sertifikasi Operator Boiler (Pesawat Uap) Kelas 2', 'k3-safety', 'online', 'Online', 'surabaya', '20 November 2026', '2026-11-20' ),
+		array( 'Pembinaan & Sertifikasi K3 Lingkungan Kerja (Ahli Muda)', 'lingkungan', 'online', 'Online', 'yogyakarta', '22 November 2026', '2026-11-22' ),
+		array( 'Sertifikasi Tenaga Kerja Pada Ketinggian (TKPK) Tingkat 1', 'k3-safety', 'offline', 'Offline', 'bandung', '25 November 2026', '2026-11-25' ),
+		array( 'Sertifikasi Tenaga Kerja Bangunan Tinggi (TKBT) Tingkat 1', 'k3-safety', 'offline', 'Offline', 'yogyakarta', '27 November 2026', '2026-11-27' ),
+		array( 'Pembinaan & Sertifikasi Operator Excavator / Alat Berat', 'k3-safety', 'offline', 'Offline', 'surabaya', '30 November 2026', '2026-11-30' ),
+		array( 'Sertifikasi Operator Wheel Loader & Bulldozer KEMNAKER RI', 'k3-safety', 'offline', 'Offline', 'jakarta', '2 Desember 2026', '2026-12-02' ),
+		array( 'Pembinaan & Sertifikasi Petugas K3 Kimia Industri', 'lingkungan', 'online', 'Online', 'yogyakarta', '4 Desember 2026', '2026-12-04' ),
+		array( 'Sertifikasi Juru Las (Welder) Kelas 1 & 2 KEMNAKER RI', 'k3-safety', 'offline', 'Offline', 'surabaya', '6 Desember 2026', '2026-12-06' ),
+		array( 'Pembinaan & Sertifikasi Teknisi K3 Lift & Eskalator', 'k3-safety', 'hybrid', 'Hybrid', 'jakarta', '8 Desember 2026', '2026-12-08' ),
+		array( 'Sertifikasi K3 Migas Tingkat Pengawas (BNSP)', 'k3-safety', 'online', 'Online', 'bandung', '10 Desember 2026', '2026-12-10' ),
+		array( 'Sertifikasi Penanggung Jawab Pengendalian Pencemaran Air (PPPA)', 'lingkungan', 'online', 'Online', 'yogyakarta', '12 Desember 2026', '2026-12-12' ),
+		array( 'Sertifikasi Penanggung Jawab Pengendalian Pencemaran Udara (PPPU)', 'lingkungan', 'online', 'Online', 'jakarta', '14 Desember 2026', '2026-12-14' ),
+		array( 'Sertifikasi Penanggung Jawab Operasional Pengolahan Limbah B3', 'lingkungan', 'hybrid', 'Hybrid', 'surabaya', '16 Desember 2026', '2026-12-16' ),
+		array( 'Pembinaan & Sertifikasi Ahli K3 Muda Lingkungan Kerja', 'lingkungan', 'online', 'Online', 'yogyakarta', '18 Desember 2026', '2026-12-18' ),
+		array( 'Sertifikasi Lead Auditor ISO 9001:2015 (IRCA / BNSP)', 'manajemen-mutu', 'online', 'Online', 'jakarta', '20 Desember 2026', '2026-12-20' ),
+		array( 'Sertifikasi Lead Auditor ISO 45001:2018 Sistem Manajemen K3', 'manajemen-mutu', 'online', 'Online', 'yogyakarta', '22 Desember 2026', '2026-12-22' ),
+		array( 'Sertifikasi Lead Auditor ISO 14001:2015 Manajemen Lingkungan', 'lingkungan', 'online', 'Online', 'bandung', '24 Desember 2026', '2026-12-24' ),
+		array( 'Pembinaan & Sertifikasi Operator Gondola Bangunan Tinggi', 'k3-safety', 'offline', 'Offline', 'jakarta', '27 Desember 2026', '2026-12-27' ),
+		array( 'Sertifikasi Operator Tower Crane Kelas 1 KEMNAKER RI', 'k3-safety', 'offline', 'Offline', 'surabaya', '29 Desember 2026', '2026-12-29' ),
+		array( 'Pembinaan & Sertifikasi Teknisi K3 Deteksi Gas (Gas Tester)', 'k3-safety', 'hybrid', 'Hybrid', 'yogyakarta', '5 Januari 2027', '2027-01-05' ),
+		array( 'Sertifikasi Operator Penggerak Mula / Genset Kelas 2', 'k3-safety', 'online', 'Online', 'bandung', '8 Januari 2027', '2027-01-08' ),
+		array( 'Pembinaan & Sertifikasi Ahli K3 Konstruksi Madya', 'k3-safety', 'hybrid', 'Hybrid', 'jakarta', '11 Januari 2027', '2027-01-11' ),
+		array( 'Sertifikasi Pengawas Operasional Pertama (POP) Pertambangan', 'leadership', 'online', 'Online', 'surabaya', '14 Januari 2027', '2027-01-14' ),
+		array( 'Sertifikasi Pengawas Operasional Madya (POM) Pertambangan', 'leadership', 'hybrid', 'Hybrid', 'yogyakarta', '18 Januari 2027', '2027-01-18' ),
+	);
+
+	foreach ( $extra_sertifikasi_titles as $idx => $row ) {
+		$sertifikasi_items[] = array(
+			'slug'           => 'sertifikasi-program-' . ( $idx + 16 ),
+			'title'          => $row[0],
+			'category'       => $row[1],
+			'method'         => $row[2],
+			'method_badge'   => $row[3],
+			'location'       => $row[4],
+			'schedule_label' => $row[5],
+			'sort_date'      => $row[6],
+		);
+	}
+
 	$non_sertifikasi_items = array(
 		array(
 			'slug'           => 'workshop-awareness-iso-45001',
@@ -460,6 +507,53 @@ function fc_run_demo_seeder( $force = false ) {
 		),
 	);
 
+	// Additional realistic Non Sertifikasi programs (total 45 items)
+	$extra_noncert_titles = array(
+		array( 'Workshop Penerapan 5R / 5S di Area Produksi & Gudang', 'manajemen-mutu', 'online', 'Online', 'yogyakarta', '6 November 2026', '2026-11-06' ),
+		array( 'Pelatihan Basic First Aid & Penanganan Gawat Darurat Kerja', 'k3-safety', 'offline', 'Offline', 'jakarta', '9 November 2026', '2026-11-09' ),
+		array( 'Workshop Penyusunan SOP & Instruksi Kerja Standar ISO', 'manajemen-mutu', 'online', 'Online', 'yogyakarta', '11 November 2026', '2026-11-11' ),
+		array( 'Pelatihan Pengendalian Bahaya Debu, Kebisingan & Iklim Kerja', 'lingkungan', 'online', 'Online', 'surabaya', '13 November 2026', '2026-11-13' ),
+		array( 'Workshop Manajemen Keselamatan Laboratorium Industri', 'k3-safety', 'hybrid', 'Hybrid', 'bandung', '16 November 2026', '2026-11-16' ),
+		array( 'Pelatihan Safety Induction & Permit to Work (PTW) System', 'k3-safety', 'online', 'Online', 'yogyakarta', '19 November 2026', '2026-11-19' ),
+		array( 'Workshop Kalibrasi Internal & Pengendalian Alat Ukur Mutu', 'manajemen-mutu', 'offline', 'Offline', 'jakarta', '21 November 2026', '2026-11-21' ),
+		array( 'Pelatihan Manajemen Gudang Bahan Kimia & SDS / MSDS', 'lingkungan', 'online', 'Online', 'surabaya', '23 November 2026', '2026-11-23' ),
+		array( 'Workshop Komunikasi Efektif & Coaching untuk Tim Lapangan', 'leadership', 'online', 'Online', 'yogyakarta', '26 November 2026', '2026-11-26' ),
+		array( 'Pelatihan Keselamatan Kerja Listrik Tegangan Rendah', 'k3-safety', 'offline', 'Offline', 'bandung', '28 November 2026', '2026-11-28' ),
+		array( 'Workshop Analisis Masalah dengan Fishbone & 5 Whys', 'manajemen-mutu', 'online', 'Online', 'jakarta', '1 Desember 2026', '2026-12-01' ),
+		array( 'Pelatihan Pengelolaan Sampah Industri & Konsep Zero Waste', 'lingkungan', 'online', 'Online', 'yogyakarta', '3 Desember 2026', '2026-12-03' ),
+		array( 'Workshop Penyusunan Rencana Kontinjensi & Business Continuity', 'leadership', 'hybrid', 'Hybrid', 'jakarta', '5 Desember 2026', '2026-12-05' ),
+		array( 'Pelatihan Inspeksi Keselamatan Peralatan Angkat & Angkut', 'k3-safety', 'offline', 'Offline', 'surabaya', '7 Desember 2026', '2026-12-07' ),
+		array( 'Workshop Quality Control Circle (QCC) & Continuous Improvement', 'manajemen-mutu', 'online', 'Online', 'bandung', '9 Desember 2026', '2026-12-09' ),
+		array( 'Pelatihan K3 Rumah Sakit & Fasilitas Pelayanan Kesehatan', 'k3-safety', 'online', 'Online', 'yogyakarta', '11 Desember 2026', '2026-12-11' ),
+		array( 'Workshop Pengukuran Kinerja HSE & KPI Keselamatan Kerja', 'leadership', 'online', 'Online', 'jakarta', '13 Desember 2026', '2026-12-13' ),
+		array( 'Pelatihan Manajemen Kesehatan Kerja & Pencegahan Penyakit Akibat Kerja', 'k3-safety', 'online', 'Online', 'yogyakarta', '15 Desember 2026', '2026-12-15' ),
+		array( 'Workshop Dokumentasi & Pengendalian Rekaman ISO 9001', 'manajemen-mutu', 'online', 'Online', 'surabaya', '17 Desember 2026', '2026-12-17' ),
+		array( 'Pelatihan Keselamatan Pekerjaan Penggalian & Konstruksi Sipil', 'k3-safety', 'offline', 'Offline', 'bandung', '19 Desember 2026', '2026-12-19' ),
+		array( 'Workshop Kepemimpinan Transformasional bagi Kepala Bagian', 'leadership', 'hybrid', 'Hybrid', 'yogyakarta', '21 Desember 2026', '2026-12-21' ),
+		array( 'Pelatihan Audit Kepatuhan Regulasi Lingkungan Hidup (PROPER)', 'lingkungan', 'online', 'Online', 'jakarta', '23 Desember 2026', '2026-12-23' ),
+		array( 'Workshop Keselamatan Pengoperasian Forklift di Area Logistik', 'k3-safety', 'offline', 'Offline', 'surabaya', '26 Desember 2026', '2026-12-26' ),
+		array( 'Pelatihan Manajemen Keamanan Pangan Awareness ISO 22000', 'manajemen-mutu', 'online', 'Online', 'yogyakarta', '28 Desember 2026', '2026-12-28' ),
+		array( 'Workshop Hazard Identification untuk Karyawan Operasional', 'k3-safety', 'online', 'Online', 'bandung', '30 Desember 2026', '2026-12-30' ),
+		array( 'Pelatihan Efisiensi Energi & Manajemen Lingkungan ISO 50001', 'lingkungan', 'online', 'Online', 'jakarta', '6 Januari 2027', '2027-01-06' ),
+		array( 'Workshop Negosiasi & Manajemen Konflik di Lingkungan Kerja', 'leadership', 'online', 'Online', 'yogyakarta', '9 Januari 2027', '2027-01-09' ),
+		array( 'Pelatihan Keselamatan Kerja pada Pengelasan & Hot Work', 'k3-safety', 'offline', 'Offline', 'surabaya', '12 Januari 2027', '2027-01-12' ),
+		array( 'Workshop Penyusunan Matriks Kompetensi & Training Needs Analysis', 'leadership', 'online', 'Online', 'jakarta', '15 Januari 2027', '2027-01-15' ),
+		array( 'Pelatihan Simulasi Evakuasi Kebakaran Gedung Bertingkat', 'k3-safety', 'offline', 'Offline', 'yogyakarta', '19 Januari 2027', '2027-01-19' ),
+	);
+
+	foreach ( $extra_noncert_titles as $idx => $row ) {
+		$non_sertifikasi_items[] = array(
+			'slug'           => 'non-sertifikasi-program-' . ( $idx + 16 ),
+			'title'          => $row[0],
+			'category'       => $row[1],
+			'method'         => $row[2],
+			'method_badge'   => $row[3],
+			'location'       => $row[4],
+			'schedule_label' => $row[5],
+			'sort_date'      => $row[6],
+		);
+	}
+
 	$created = 0;
 
 	$seed_group = function ( $items, $cert_slug, $default_curriculum, $cert_text ) use ( &$created, $default_requirements, $default_facilities, $default_methods ) {
@@ -562,12 +656,23 @@ function fc_run_demo_seeder( $force = false ) {
 	}
 
 	update_option( 'fc_demo_seeded_v1', current_time( 'mysql' ) );
+	update_option( 'fc_demo_seeded_v2', current_time( 'mysql' ) );
 
 	return array(
 		'status'  => 'seeded',
 		'created' => $created,
 	);
 }
+
+/**
+ * Automatically top-up demo data once when upgrading from v1 to v2 dataset.
+ */
+function fc_maybe_upgrade_demo_seed() {
+	if ( ! get_option( 'fc_demo_seeded_v2' ) && get_option( 'fc_demo_seeded_v1' ) ) {
+		fc_run_demo_seeder( true );
+	}
+}
+add_action( 'init', 'fc_maybe_upgrade_demo_seed', 20 );
 
 /**
  * Add WP Admin submenu under Appearance to manually seed/refresh demo data.

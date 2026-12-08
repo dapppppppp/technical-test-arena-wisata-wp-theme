@@ -18,11 +18,13 @@ $current_metode   = isset( $_GET['metode'] ) ? sanitize_text_field( wp_unslash( 
 $current_sert     = isset( $_GET['sertifikasi'] ) ? sanitize_text_field( wp_unslash( $_GET['sertifikasi'] ) ) : '';
 $current_lokasi   = isset( $_GET['lokasi'] ) ? sanitize_text_field( wp_unslash( $_GET['lokasi'] ) ) : '';
 $current_sort     = isset( $_GET['sort'] ) ? sanitize_text_field( wp_unslash( $_GET['sort'] ) ) : 'default';
+$current_per_page = isset( $_GET['per_page'] ) ? fc_sanitize_per_page( wp_unslash( $_GET['per_page'] ) ) : 12;
 
 $cert_page    = isset( $_GET['cert_page'] ) ? max( 1, absint( $_GET['cert_page'] ) ) : 1;
 $noncert_page = isset( $_GET['noncert_page'] ) ? max( 1, absint( $_GET['noncert_page'] ) ) : 1;
 
-$hero_slides = fc_get_hero_slides();
+$hero_slides      = fc_get_hero_slides();
+$per_page_options = fc_get_allowed_per_page();
 
 $terms_kategori = get_terms( array( 'taxonomy' => 'kategori_pelatihan', 'hide_empty' => false ) );
 $terms_metode   = get_terms( array( 'taxonomy' => 'metode_pelatihan', 'hide_empty' => false ) );
@@ -30,11 +32,12 @@ $terms_sert     = get_terms( array( 'taxonomy' => 'jenis_sertifikasi', 'hide_emp
 $terms_lokasi   = get_terms( array( 'taxonomy' => 'lokasi_pelatihan', 'hide_empty' => false ) );
 
 $base_filter_args = array(
-	'search'   => $current_search,
-	'kategori' => $current_kategori,
-	'metode'   => $current_metode,
-	'lokasi'   => $current_lokasi,
-	'sort'     => $current_sort,
+	'search'         => $current_search,
+	'kategori'       => $current_kategori,
+	'metode'         => $current_metode,
+	'lokasi'         => $current_lokasi,
+	'sort'           => $current_sort,
+	'posts_per_page' => $current_per_page,
 );
 
 $q_cert    = fc_query_trainings( array_merge( $base_filter_args, array( 'sertifikasi_section' => 'sertifikasi', 'paged' => $cert_page ) ) );
@@ -213,9 +216,24 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 	<div class="fc-container">
 		<div class="fc-section-head">
 			<h2 class="fc-section-title"><?php esc_html_e( 'Sertifikasi', 'fresh-consultant' ); ?></h2>
-			<span class="fc-section-count" id="fc-count-sertifikasi" aria-live="polite">
-				<?php echo esc_html( sprintf( '%d program', (int) $q_cert->found_posts ) ); ?>
-			</span>
+			<div class="fc-section-controls">
+				<span class="fc-section-count" id="fc-count-sertifikasi" aria-live="polite">
+					<?php echo esc_html( fc_format_range_label( $cert_page, $current_per_page, (int) $q_cert->found_posts ) ); ?>
+				</span>
+				<label class="fc-per-page-wrap">
+					<span class="fc-per-page-wrap__label"><?php esc_html_e( 'Tampilkan', 'fresh-consultant' ); ?></span>
+					<span class="fc-select-pill fc-select-pill--sm">
+						<select class="fc-per-page-select" data-per-page-select aria-label="<?php esc_attr_e( 'Jumlah pelatihan per halaman', 'fresh-consultant' ); ?>">
+							<?php foreach ( $per_page_options as $opt ) : ?>
+								<option value="<?php echo esc_attr( $opt ); ?>" <?php selected( $current_per_page, $opt ); ?>>
+									<?php echo esc_html( $opt . ' / halaman' ); ?>
+								</option>
+							<?php endforeach; ?>
+						</select>
+						<?php echo fc_icon( 'chevron-down', 'fc-select-pill__caret' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</span>
+				</label>
+			</div>
 		</div>
 
 		<div id="fc-grid-sertifikasi" class="fc-training-grid" data-section="sertifikasi">
@@ -244,6 +262,8 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 					'current_page' => $cert_page,
 					'total_pages'  => $q_cert->max_num_pages,
 					'section'      => 'sertifikasi',
+					'per_page'     => $current_per_page,
+					'found_posts'  => (int) $q_cert->found_posts,
 				)
 			);
 			?>
@@ -257,9 +277,24 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 	<div class="fc-container">
 		<div class="fc-section-head">
 			<h2 class="fc-section-title"><?php esc_html_e( 'Non Sertifikasi', 'fresh-consultant' ); ?></h2>
-			<span class="fc-section-count" id="fc-count-non-sertifikasi" aria-live="polite">
-				<?php echo esc_html( sprintf( '%d program', (int) $q_noncert->found_posts ) ); ?>
-			</span>
+			<div class="fc-section-controls">
+				<span class="fc-section-count" id="fc-count-non-sertifikasi" aria-live="polite">
+					<?php echo esc_html( fc_format_range_label( $noncert_page, $current_per_page, (int) $q_noncert->found_posts ) ); ?>
+				</span>
+				<label class="fc-per-page-wrap">
+					<span class="fc-per-page-wrap__label"><?php esc_html_e( 'Tampilkan', 'fresh-consultant' ); ?></span>
+					<span class="fc-select-pill fc-select-pill--sm">
+						<select class="fc-per-page-select" data-per-page-select aria-label="<?php esc_attr_e( 'Jumlah pelatihan per halaman', 'fresh-consultant' ); ?>">
+							<?php foreach ( $per_page_options as $opt ) : ?>
+								<option value="<?php echo esc_attr( $opt ); ?>" <?php selected( $current_per_page, $opt ); ?>>
+									<?php echo esc_html( $opt . ' / halaman' ); ?>
+								</option>
+							<?php endforeach; ?>
+						</select>
+						<?php echo fc_icon( 'chevron-down', 'fc-select-pill__caret' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</span>
+				</label>
+			</div>
 		</div>
 
 		<div id="fc-grid-non-sertifikasi" class="fc-training-grid" data-section="non-sertifikasi">
@@ -288,6 +323,8 @@ $show_noncert = ( '' === $current_sert || 'non-sertifikasi' === $current_sert );
 					'current_page' => $noncert_page,
 					'total_pages'  => $q_noncert->max_num_pages,
 					'section'      => 'non-sertifikasi',
+					'per_page'     => $current_per_page,
+					'found_posts'  => (int) $q_noncert->found_posts,
 				)
 			);
 			?>

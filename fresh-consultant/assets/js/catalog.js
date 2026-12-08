@@ -176,6 +176,7 @@
 		var sortSel = document.getElementById('fc-filter-sort');
 		var resetBtn = document.getElementById('fc-filter-reset');
 		var chipsWrap = document.getElementById('fc-active-chips');
+		var perPageSelects = Array.prototype.slice.call(document.querySelectorAll('[data-per-page-select]'));
 
 		var secCert = document.getElementById('section-sertifikasi');
 		var secNonCert = document.getElementById('section-non-sertifikasi');
@@ -187,9 +188,11 @@
 		var countNonCert = document.getElementById('fc-count-non-sertifikasi');
 
 		var paramsInit = new URLSearchParams(window.location.search);
+		var initPerPage = perPageSelects[0] ? parseInt(perPageSelects[0].value, 10) : 12;
 		var state = {
 			certPage: parseInt(paramsInit.get('cert_page'), 10) || 1,
 			nonCertPage: parseInt(paramsInit.get('noncert_page'), 10) || 1,
+			perPage: initPerPage || 12,
 		};
 
 		var debounceTimer = null;
@@ -230,6 +233,7 @@
 			if (sertSel && sertSel.value) qs.set('sertifikasi', sertSel.value);
 			if (lokasiSel && lokasiSel.value) qs.set('lokasi', lokasiSel.value);
 			if (sortSel && sortSel.value && sortSel.value !== 'default') qs.set('sort', sortSel.value);
+			if (state.perPage && state.perPage !== 12) qs.set('per_page', String(state.perPage));
 			if (state.certPage > 1) qs.set('cert_page', String(state.certPage));
 			if (state.nonCertPage > 1) qs.set('noncert_page', String(state.nonCertPage));
 
@@ -263,6 +267,10 @@
 					chips.push({ key: d.key, label: d.prefix + ': ' + selectedText });
 				}
 			});
+
+			if (state.perPage && state.perPage !== 12) {
+				chips.push({ key: 'per_page', label: 'Tampilkan: ' + state.perPage + ' / halaman' });
+			}
 
 			chipsWrap.innerHTML = '';
 			if (!chips.length) {
@@ -302,6 +310,15 @@
 				if (active) hasFilter = true;
 			});
 
+			if (state.perPage && state.perPage !== 12) {
+				hasFilter = true;
+			}
+
+			perPageSelects.forEach(function (sel) {
+				sel.value = String(state.perPage);
+				sel.classList.toggle('is-active', state.perPage !== 12);
+			});
+
 			if (resetBtn) {
 				resetBtn.hidden = !hasFilter;
 			}
@@ -310,7 +327,8 @@
 		}
 
 		function showSkeletons(target) {
-			var skeletonHtml = buildSkeletonHtml(6);
+			var skeletonCount = Math.min(state.perPage || 6, 9);
+			var skeletonHtml = buildSkeletonHtml(skeletonCount);
 			if ((target === 'all' || target === 'sertifikasi') && gridCert) {
 				gridCert.setAttribute('aria-busy', 'true');
 				gridCert.innerHTML = skeletonHtml;
@@ -336,6 +354,7 @@
 			body.append('sertifikasi', sertSel ? sertSel.value : '');
 			body.append('lokasi', lokasiSel ? lokasiSel.value : '');
 			body.append('sort', sortSel ? sortSel.value : 'default');
+			body.append('per_page', String(state.perPage || 12));
 			body.append('cert_page', String(state.certPage));
 			body.append('noncert_page', String(state.nonCertPage));
 			body.append('target', target);
@@ -362,7 +381,7 @@
 						gridCert.removeAttribute('aria-busy');
 						pagCert.innerHTML = data.sertifikasi.pagination;
 						if (countCert) {
-							countCert.textContent = data.sertifikasi.found_posts + ' program';
+							countCert.textContent = data.sertifikasi.range_label || (data.sertifikasi.found_posts + ' program');
 						}
 						applyCardStagger(gridCert);
 					}
@@ -372,7 +391,7 @@
 						gridNonCert.removeAttribute('aria-busy');
 						pagNonCert.innerHTML = data.non_sertifikasi.pagination;
 						if (countNonCert) {
-							countNonCert.textContent = data.non_sertifikasi.found_posts + ' program';
+							countNonCert.textContent = data.non_sertifikasi.range_label || (data.non_sertifikasi.found_posts + ' program');
 						}
 						applyCardStagger(gridNonCert);
 					}
@@ -424,6 +443,16 @@
 			});
 		});
 
+		// Instant change on Per-Page dropdown (10 / 12 / 15 / 20)
+		perPageSelects.forEach(function (sel) {
+			sel.addEventListener('change', function () {
+				state.perPage = parseInt(sel.value, 10) || 12;
+				state.certPage = 1;
+				state.nonCertPage = 1;
+				fetchCatalog('all');
+			});
+		});
+
 		// Remove individual filter via Active Filter Chip
 		if (chipsWrap) {
 			chipsWrap.addEventListener('click', function (e) {
@@ -436,6 +465,7 @@
 				if (key === 'sertifikasi' && sertSel) sertSel.value = '';
 				if (key === 'lokasi' && lokasiSel) lokasiSel.value = '';
 				if (key === 'sort' && sortSel) sortSel.value = 'default';
+				if (key === 'per_page') state.perPage = 12;
 				state.certPage = 1;
 				state.nonCertPage = 1;
 				fetchCatalog('all');
@@ -451,6 +481,7 @@
 				if (sertSel) sertSel.value = '';
 				if (lokasiSel) lokasiSel.value = '';
 				if (sortSel) sortSel.value = 'default';
+				state.perPage = 12;
 				state.certPage = 1;
 				state.nonCertPage = 1;
 				fetchCatalog('all');

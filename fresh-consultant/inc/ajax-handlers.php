@@ -111,14 +111,57 @@ function fc_query_trainings( $args = array() ) {
 }
 
 /**
- * Render training cards HTML + pagination HTML for a section.
+ * Allowed per-page options for catalog pagination.
  *
- * @param WP_Query $query   Executed WP_Query.
- * @param string   $section Section key ('sertifikasi' | 'non-sertifikasi').
- * @param int      $paged   Current page number.
  * @return array
  */
-function fc_render_catalog_section_markup( $query, $section, $paged ) {
+function fc_get_allowed_per_page() {
+	return array( 10, 12, 15, 20 );
+}
+
+/**
+ * Sanitize requested per_page value against whitelist.
+ *
+ * @param mixed $value Requested per-page count.
+ * @return int
+ */
+function fc_sanitize_per_page( $value ) {
+	$val = absint( $value );
+	return in_array( $val, fc_get_allowed_per_page(), true ) ? $val : 12;
+}
+
+/**
+ * Format display range string like "1–12 / 45 program".
+ *
+ * @param int $paged       Current page number.
+ * @param int $per_page    Items per page.
+ * @param int $found_posts Total matching posts.
+ * @return string
+ */
+function fc_format_range_label( $paged, $per_page, $found_posts ) {
+	$found_posts = max( 0, (int) $found_posts );
+	if ( 0 === $found_posts ) {
+		return '0 / 0 program';
+	}
+	$start = ( ( max( 1, (int) $paged ) - 1 ) * max( 1, (int) $per_page ) ) + 1;
+	$end   = min( $found_posts, $start + max( 1, (int) $per_page ) - 1 );
+	if ( $start > $found_posts ) {
+		$start = 1;
+		$end   = min( $found_posts, $per_page );
+	}
+	return sprintf( '%d–%d / %d program', $start, $end, $found_posts );
+}
+
+/**
+ * Render training cards HTML + pagination HTML for a section.
+ *
+ * @param WP_Query $query    Executed WP_Query.
+ * @param string   $section  Section key ('sertifikasi' | 'non-sertifikasi').
+ * @param int      $paged    Current page number.
+ * @param int      $per_page Items per page.
+ * @return array
+ */
+function fc_render_catalog_section_markup( $query, $section, $paged, $per_page = 12 ) {
 	ob_start();
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
@@ -144,6 +187,8 @@ function fc_render_catalog_section_markup( $query, $section, $paged ) {
 			'current_page' => (int) $paged,
 			'total_pages'  => (int) $query->max_num_pages,
 			'section'      => $section,
+			'per_page'     => (int) $per_page,
+			'found_posts'  => (int) $query->found_posts,
 		)
 	);
 	$pagination_html = ob_get_clean();
@@ -153,6 +198,8 @@ function fc_render_catalog_section_markup( $query, $section, $paged ) {
 		'pagination'  => $pagination_html,
 		'found_posts' => (int) $query->found_posts,
 		'total_pages' => (int) $query->max_num_pages,
+		'per_page'    => (int) $per_page,
+		'range_label' => fc_format_range_label( $paged, $per_page, (int) $query->found_posts ),
 	);
 }
 
@@ -168,21 +215,24 @@ function fc_ajax_filter_trainings() {
 	$sertifikasi  = isset( $_POST['sertifikasi'] ) ? sanitize_text_field( wp_unslash( $_POST['sertifikasi'] ) ) : '';
 	$lokasi       = isset( $_POST['lokasi'] ) ? sanitize_text_field( wp_unslash( $_POST['lokasi'] ) ) : '';
 	$sort         = isset( $_POST['sort'] ) ? sanitize_text_field( wp_unslash( $_POST['sort'] ) ) : 'default';
+	$per_page     = isset( $_POST['per_page'] ) ? fc_sanitize_per_page( wp_unslash( $_POST['per_page'] ) ) : 12;
 	$cert_page    = isset( $_POST['cert_page'] ) ? max( 1, absint( $_POST['cert_page'] ) ) : 1;
 	$noncert_page = isset( $_POST['noncert_page'] ) ? max( 1, absint( $_POST['noncert_page'] ) ) : 1;
 	$target       = isset( $_POST['target'] ) ? sanitize_text_field( wp_unslash( $_POST['target'] ) ) : 'all';
 
 	$base_args = array(
-		'search'   => $search,
-		'kategori' => $kategori,
-		'metode'   => $metode,
-		'lokasi'   => $lokasi,
-		'sort'     => $sort,
+		'search'         => $search,
+		'kategori'       => $kategori,
+		'metode'         => $metode,
+		'lokasi'         => $lokasi,
+		'sort'           => $sort,
+		'posts_per_page' => $per_page,
 	);
 
 	$response = array(
 		'show_sertifikasi'     => ( '' === $sertifikasi || 'sertifikasi' === $sertifikasi ),
 		'show_non_sertifikasi' => ( '' === $sertifikasi || 'non-sertifikasi' === $sertifikasi ),
+		'per_page'             => $per_page,
 	);
 
 	if ( 'all' === $target || 'sertifikasi' === $target ) {
@@ -195,7 +245,7 @@ function fc_ajax_filter_trainings() {
 				)
 			)
 		);
-		$response['sertifikasi'] = fc_render_catalog_section_markup( $q_cert, 'sertifikasi', $cert_page );
+		$response['sertifikasi'] = fc_render_catalog_section_markup( $q_cert, 'sertifikasi', $cert_page, $per_page );
 	}
 
 	if ( 'all' === $target || 'non-sertifikasi' === $target ) {
@@ -208,7 +258,7 @@ function fc_ajax_filter_trainings() {
 				)
 			)
 		);
-		$response['non_sertifikasi'] = fc_render_catalog_section_markup( $q_noncert, 'non-sertifikasi', $noncert_page );
+		$response['non_sertifikasi'] = fc_render_catalog_section_markup( $q_noncert, 'non-sertifikasi', $noncert_page, $per_page );
 	}
 
 	wp_send_json_success( $response );

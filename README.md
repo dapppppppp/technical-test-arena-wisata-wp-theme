@@ -12,7 +12,7 @@ Tema ini dikembangkan dengan pendekatan **Zero External Plugin Dependency** (sel
 - **Interactive 3-Slide Hero Carousel**: carousel interaktif pada banner *Program Pelatihan* dengan transisi crossfade, efek *Ken Burns* halus, *auto-play* 6 detik (*pause on hover* & *tab hidden*), indikator progress bar + counter (`01 / 03`), kontrol panah, navigasi keyboard, dan *touch swipe* mobile (dapat dikustomisasi lewat WordPress Customizer).
 - **Header Transparan → Solid Sticky**: header transparan berlogo putih di atas hero yang bertransisi mulus menjadi header solid putih berlogo biru saat halaman di-scroll.
 - **Pencarian & Filter AJAX Real-Time**: pencarian kata kunci (*debounce*), 5 filter dropdown (*Kategori*, *Metode*, *Sertifikasi*, *Lokasi*, *Urutkan*), **Skeleton Shimmer Loading Cards**, **Active Filter Chips** (hapus filter satuan), **URL Query Sync** (`history.replaceState` agar filter tahan refresh/share link), dan **animasi stagger** pada kartu hasil filter.
-- **2 Section Independen**: **Sertifikasi** (latar putih) dan **Non Sertifikasi** (latar biru muda `#E8EEF8` dengan ornamen kurva dekoratif), masing-masing dilengkapi penghitung jumlah program & **pagination AJAX independen**.
+- **2 Section Independen & Pilihan Jumlah per Halaman (`10 / 12 / 15 / 20`)**: **Sertifikasi** (latar putih) dan **Non Sertifikasi** (latar biru muda `#E8EEF8` dengan ornamen kurva dekoratif), masing-masing dilengkapi counter rentang (contoh: `1–12 / 45 program`), dropdown selector **Tampilkan (`10`, `12`, `15`, `20` per halaman)**, serta **pagination AJAX independen** dengan dukungan ellipsis & ringkasan halaman.
 
 ### 2. Halaman Detail Program Pelatihan (`single-pelatihan.php`)
 - **Reading Progress Bar, Breadcrumb & SEO Schema**: indikator progres baca tipis di bawah header, navigasi breadcrumb, dekorasi grid arsitektural pada bingkai foto hero, serta **JSON-LD Schema.org `Course`** otomatis untuk SEO teknis.
@@ -35,7 +35,7 @@ Tema ini dikembangkan dengan pendekatan **Zero External Plugin Dependency** (sel
 - **Native Custom Meta Boxes** untuk mengedit jadwal, badge sertifikat, kurikulum akordeon, persyaratan, fasilitas, metode training, dan tabel jadwal langsung dari editor WP Admin.
 - **CPT `pendaftaran`**: seluruh pendaftar dari Form Cepat Detail maupun Form 3 Langkah otomatis tersimpan di menu **Pendaftaran** pada WP Admin lengkap dengan kolom kustom (*Perusahaan*, *Program Pelatihan*, *Kontak*, *Sumber Form*) dan panel rincian pendaftar.
 - **WordPress Customizer (`Appearance > Customize > Pengaturan Fresh Consultant`)**: memudahkan pengubahan teks/gambar Hero, CTA Header, alamat perusahaan, kontak, copyright, dan link sosial media Footer.
-- **Auto-Seeder Demo Data (`Appearance > Demo Data Tema`)**: secara otomatis mengisi 30 program pelatihan realistis (15 Sertifikasi + 15 Non Sertifikasi), seluruh taksonomi, halaman `/pendaftaran/`, dan halaman pendukung (`Tentang Kami`, `Artikel`, `Aktivitas`, `Kontak`) saat tema diaktifkan.
+- **Auto-Seeder Demo Data (`Appearance > Demo Data Tema`)**: secara otomatis mengisi 90 program pelatihan realistis (45 Sertifikasi + 45 Non Sertifikasi), seluruh taksonomi, halaman `/pendaftaran/`, dan halaman pendukung (`Tentang Kami`, `Artikel`, `Aktivitas`, `Kontak`) saat tema diaktifkan.
 
 ---
 
