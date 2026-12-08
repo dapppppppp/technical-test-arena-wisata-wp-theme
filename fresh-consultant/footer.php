@@ -109,6 +109,16 @@ $socials = array(
 	</div>
 </footer>
 
+<!-- Floating Back to Top Button -->
+<button type="button" id="fc-back-to-top" class="fc-back-to-top" aria-label="<?php esc_attr_e( 'Kembali ke atas', 'fresh-consultant' ); ?>">
+	<?php echo fc_icon( 'chevron-up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+</button>
+
+<!-- Floating Back to Top Button -->
+<button type="button" id="fc-back-to-top" class="fc-back-to-top" aria-label="<?php esc_attr_e( 'Kembali ke atas', 'fresh-consultant' ); ?>">
+	<?php echo fc_icon( 'chevron-up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+</button>
+
 <!-- Live Toast Notification Region -->
 <div id="fc-toast-container" class="fc-toast-container" aria-live="polite" aria-atomic="true"></div>
 

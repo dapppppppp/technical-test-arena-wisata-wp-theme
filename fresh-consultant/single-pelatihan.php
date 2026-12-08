@@ -21,6 +21,7 @@ while ( have_posts() ) :
 	$schedule_label = get_post_meta( $post_id, '_fc_schedule_label', true ) ?: '2 - 4 September 2026';
 	$method_name    = fc_get_term_name( $post_id, 'metode_pelatihan', 'Tatap Muka (Offline)' );
 	$location_name  = fc_get_term_name( $post_id, 'lokasi_pelatihan', 'Yogyakarta' );
+	$category_name  = fc_get_term_name( $post_id, 'kategori_pelatihan', 'K3 & Safety' );
 	$category_slug  = fc_get_term_slug( $post_id, 'kategori_pelatihan', '' );
 
 	$curriculum_groups = fc_parse_curriculum( get_post_meta( $post_id, '_fc_curriculum', true ) );
@@ -30,6 +31,43 @@ while ( have_posts() ) :
 	$schedules         = fc_parse_schedules( get_post_meta( $post_id, '_fc_schedules', true ) );
 	$multistep_url     = fc_get_registration_page_url( $title );
 
+	// Calculate curriculum summary (total groups, modules, and JP hours)
+	$total_groups  = count( $curriculum_groups );
+	$total_modules = 0;
+	$total_jp      = 0;
+	foreach ( $curriculum_groups as $grp ) {
+		$total_modules += count( $grp['items'] );
+		foreach ( $grp['items'] as $m_item ) {
+			if ( preg_match( '/(\d+)\s*JP/i', $m_item, $jp_match ) ) {
+				$total_jp += (int) $jp_match[1];
+			}
+		}
+	}
+
+	// Structured Data Schema.org Course (JSON-LD) for technical SEO
+	$course_schema = array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'Course',
+		'name'        => $title,
+		'description' => wp_strip_all_tags( get_the_content() ),
+		'provider'    => array(
+			'@type'  => 'Organization',
+			'name'   => fc_get_option( 'company_name', 'PT FRESH GALANG MANDIRI' ),
+			'sameAs' => home_url( '/' ),
+		),
+		'courseMode'  => $method_name,
+		'inLanguage'  => 'id',
+	);
+	?>
+
+	<script type="application/ld+json"><?php echo wp_json_encode( $course_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
+
+	<!-- Reading Progress Bar -->
+	<div class="fc-reading-progress" aria-hidden="true">
+		<div id="fc-reading-progress-bar" class="fc-reading-progress__bar"></div>
+	</div>
+
+	<?php
 	// Related trainings query (3 items)
 	$related_args = array(
 		'post_type'      => 'pelatihan',
@@ -53,6 +91,18 @@ while ( have_posts() ) :
 
 	<!-- Detail Hero -->
 	<section class="fc-detail-hero">
+		<div class="fc-container">
+			<nav class="fc-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'fresh-consultant' ); ?>">
+				<ol>
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'fresh-consultant' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/#section-sertifikasi' ) ); ?>"><?php esc_html_e( 'Pelatihan', 'fresh-consultant' ); ?></a></li>
+					<?php if ( $category_name ) : ?>
+						<li><a href="<?php echo esc_url( add_query_arg( 'kategori', $category_slug, home_url( '/' ) ) ); ?>"><?php echo esc_html( $category_name ); ?></a></li>
+					<?php endif; ?>
+					<li aria-current="page"><span><?php echo esc_html( wp_trim_words( $title, 6, '...' ) ); ?></span></li>
+				</ol>
+			</nav>
+		</div>
 		<div class="fc-container fc-detail-hero__grid">
 			<div class="fc-detail-hero__info fc-reveal">
 				<h1 class="fc-detail-hero__title"><?php echo esc_html( $title ); ?></h1>
@@ -72,6 +122,7 @@ while ( have_posts() ) :
 			</div>
 
 			<div class="fc-detail-hero__media fc-reveal">
+				<div class="fc-detail-hero__pattern" aria-hidden="true"></div>
 				<div class="fc-detail-hero__frame">
 					<img src="<?php echo esc_url( $hero_img ); ?>" alt="<?php echo esc_attr( $title ); ?>" width="950" height="690">
 				</div>
@@ -129,7 +180,26 @@ while ( have_posts() ) :
 				<!-- 2. Kurikulum / Modul yang Dipelajari -->
 				<?php if ( ! empty( $curriculum_groups ) ) : ?>
 					<div id="kurikulum" class="fc-detail-block fc-reveal">
-						<h2 class="fc-detail-block__title"><?php esc_html_e( 'Modul yang Dipelajari', 'fresh-consultant' ); ?></h2>
+						<div class="fc-detail-block__head">
+							<div>
+								<h2 class="fc-detail-block__title"><?php esc_html_e( 'Modul yang Dipelajari', 'fresh-consultant' ); ?></h2>
+								<p class="fc-curriculum-summary">
+									<?php
+									$summary_parts = array(
+										sprintf( '%d Kelompok', $total_groups ),
+										sprintf( '%d Modul', $total_modules ),
+									);
+									if ( $total_jp > 0 ) {
+										$summary_parts[] = sprintf( '%d JP', $total_jp );
+									}
+									echo esc_html( implode( ' · ', $summary_parts ) );
+									?>
+								</p>
+							</div>
+							<button type="button" id="fc-toggle-all-accordions" class="fc-link-toggle" data-state="expanded">
+								<?php esc_html_e( 'Tutup Semua', 'fresh-consultant' ); ?>
+							</button>
+						</div>
 						<div class="fc-accordion-list">
 							<?php foreach ( $curriculum_groups as $idx => $group ) : ?>
 								<div class="fc-accordion is-open">
@@ -222,14 +292,20 @@ while ( have_posts() ) :
 										<th><?php esc_html_e( 'Tanggal', 'fresh-consultant' ); ?></th>
 										<th><?php esc_html_e( 'Tempat', 'fresh-consultant' ); ?></th>
 										<th><?php esc_html_e( 'Kota', 'fresh-consultant' ); ?></th>
+										<th class="fc-schedule-table__action-col"><?php esc_html_e( 'Aksi', 'fresh-consultant' ); ?></th>
 									</tr>
 								</thead>
 								<tbody>
 									<?php foreach ( $schedules as $row ) : ?>
-										<tr>
+										<tr class="fc-schedule-row" data-schedule-date="<?php echo esc_attr( $row['date'] ); ?>" data-schedule-city="<?php echo esc_attr( $row['city'] ); ?>" data-schedule-venue="<?php echo esc_attr( $row['venue'] ); ?>">
 											<td class="fc-schedule-table__date"><?php echo esc_html( $row['date'] ); ?></td>
 											<td><?php echo esc_html( $row['venue'] ); ?></td>
 											<td><?php echo esc_html( $row['city'] ); ?></td>
+											<td class="fc-schedule-table__action-col">
+												<button type="button" class="fc-schedule-pick-btn">
+													<?php esc_html_e( 'Pilih Jadwal', 'fresh-consultant' ); ?>
+												</button>
+											</td>
 										</tr>
 									<?php endforeach; ?>
 								</tbody>

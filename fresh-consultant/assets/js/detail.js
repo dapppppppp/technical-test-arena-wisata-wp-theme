@@ -8,20 +8,115 @@
 	'use strict';
 
 	document.addEventListener('DOMContentLoaded', function () {
+		initReadingProgress();
 		initAccordions();
 		initScrollSpyTabs();
+		initInteractiveSchedules();
 		initQuickRegistrationForm();
 		initScrollToFormCta();
 	});
 
+	function initReadingProgress() {
+		var bar = document.getElementById('fc-reading-progress-bar');
+		if (!bar) return;
+
+		var update = function () {
+			var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+			var pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+			bar.style.width = pct.toFixed(1) + '%';
+		};
+
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+	}
+
 	function initAccordions() {
-		var triggers = document.querySelectorAll('.fc-accordion__trigger');
-		triggers.forEach(function (btn) {
+		var cards = Array.prototype.slice.call(document.querySelectorAll('.fc-accordion'));
+		var toggleAllBtn = document.getElementById('fc-toggle-all-accordions');
+
+		function syncToggleAllLabel() {
+			if (!toggleAllBtn || !cards.length) return;
+			var allOpen = cards.every(function (c) {
+				return c.classList.contains('is-open');
+			});
+			toggleAllBtn.dataset.state = allOpen ? 'expanded' : 'collapsed';
+			toggleAllBtn.textContent = allOpen ? 'Tutup Semua' : 'Buka Semua';
+		}
+
+		cards.forEach(function (card) {
+			var btn = card.querySelector('.fc-accordion__trigger');
+			if (!btn) return;
 			btn.addEventListener('click', function () {
-				var card = btn.closest('.fc-accordion');
-				if (!card) return;
 				var isOpen = card.classList.toggle('is-open');
 				btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+				syncToggleAllLabel();
+			});
+		});
+
+		if (toggleAllBtn) {
+			toggleAllBtn.addEventListener('click', function () {
+				var shouldOpen = toggleAllBtn.dataset.state !== 'expanded';
+				cards.forEach(function (card) {
+					card.classList.toggle('is-open', shouldOpen);
+					var btn = card.querySelector('.fc-accordion__trigger');
+					if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+				});
+				syncToggleAllLabel();
+			});
+		}
+
+		syncToggleAllLabel();
+	}
+
+	function initInteractiveSchedules() {
+		var rows = Array.prototype.slice.call(document.querySelectorAll('.fc-schedule-row'));
+		var formCard = document.getElementById('fc-quick-register-card');
+		var msgInput = document.getElementById('fc_q_message');
+		var nameInput = document.getElementById('fc_q_name');
+		if (!rows.length || !formCard) return;
+
+		rows.forEach(function (row) {
+			var pickBtn = row.querySelector('.fc-schedule-pick-btn');
+			if (!pickBtn) return;
+
+			pickBtn.addEventListener('click', function () {
+				rows.forEach(function (r) {
+					r.classList.remove('is-selected');
+					var b = r.querySelector('.fc-schedule-pick-btn');
+					if (b) b.textContent = 'Pilih Jadwal';
+				});
+
+				row.classList.add('is-selected');
+				pickBtn.textContent = 'Terpilih ✓';
+
+				var dateStr = row.dataset.scheduleDate || '';
+				var cityStr = row.dataset.scheduleCity || '';
+				var venueStr = row.dataset.scheduleVenue && row.dataset.scheduleVenue !== '-' ? ' di ' + row.dataset.scheduleVenue : '';
+
+				if (msgInput) {
+					msgInput.value = 'Saya ingin mendaftar untuk jadwal ' + dateStr + venueStr + ' (' + cityStr + ').';
+					var fw = msgInput.closest('.fc-field');
+					if (fw && window.FC && window.FC.validateField) {
+						window.FC.validateField(fw);
+					}
+				}
+
+				var top = formCard.getBoundingClientRect().top + window.scrollY - 120;
+				window.scrollTo({ top: top, behavior: 'smooth' });
+
+				formCard.classList.remove('is-highlighted');
+				void formCard.offsetWidth;
+				formCard.classList.add('is-highlighted');
+
+				if (window.FC && window.FC.toast) {
+					window.FC.toast('success', 'Jadwal Dipilih', 'Jadwal ' + dateStr + ' (' + cityStr + ') telah diisikan ke formulir pendaftaran.', 3800);
+				}
+
+				if (nameInput && !nameInput.value.trim()) {
+					setTimeout(function () {
+						nameInput.focus({ preventScroll: true });
+					}, 450);
+				}
 			});
 		});
 	}
